@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ING 银行(新加坡)深度研报 — Trader, Liquidity Management &amp; Money Markets</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+<style>
+:root {
+  --bg-deep: #042f2e;
+  --bg-primary: #134e4a;
+  --bg-card: #1a5c56;
+  --bg-card-hover: #1f6b63;
+  --text-primary: #f0fdfa;
+  --text-secondary: #99f6e4;
+  --accent: #2dd4bf;
+  --accent-dim: #14b8a6;
+  --highlight: #2dd4bf;
+  --warn: #fbbf24;
+  --danger: #f87171;
+  --success: #34d399;
+  --border: rgba(45,212,191,0.2);
+  --shadow: rgba(0,0,0,0.4);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; scroll-padding-top: 20px; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  background: var(--bg-deep);
+  color: var(--text-primary);
+  line-height: 1.8;
+  font-size: 16px;
+}
+
+/* Sidebar TOC */
+.toc {
+  position: fixed; left: 0; top: 0; width: 240px; height: 100vh;
+  background: rgba(4,47,46,0.95); backdrop-filter: blur(10px);
+  border-right: 1px solid var(--border); overflow-y: auto;
+  padding: 30px 15px; z-index: 100;
+  scrollbar-width: thin; scrollbar-color: var(--accent) transparent;
+}
+.toc-title {
+  font-size: 11px; text-transform: uppercase; letter-spacing: 2px;
+  color: var(--accent); margin-bottom: 15px; font-weight: 700;
+}
+.toc a {
+  display: block; color: var(--text-secondary); text-decoration: none;
+  padding: 6px 10px; margin: 2px 0; border-radius: 6px; font-size: 13px;
+  transition: all 0.2s;
+}
+.toc a:hover, .toc a.active { background: var(--bg-card); color: var(--accent); }
+.toc a.section-link { font-weight: 600; color: var(--text-primary); }
+
+/* Main Content */
+.main {
+  margin-left: 240px; max-width: 960px; padding: 0 40px 80px;
+}
+
+/* Hero */
+.hero {
+  background: linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-card) 100%);
+  border: 1px solid var(--border); border-radius: 16px;
+  padding: 50px 45px; margin: 40px 0 50px; position: relative; overflow: hidden;
+}
+.hero::before {
+  content: ''; position: absolute; top: -50%; right: -20%;
+  width: 400px; height: 400px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(45,212,191,0.15) 0%, transparent 70%);
+}
+.hero-badge {
+  display: inline-block; background: var(--accent); color: var(--bg-deep);
+  padding: 4px 14px; border-radius: 20px; font-size: 12px;
+  font-weight: 700; letter-spacing: 1px; margin-bottom: 18px;
+}
+.hero h1 { font-size: 32px; font-weight: 800; margin-bottom: 12px; line-height: 1.3; }
+.hero h2 { font-size: 16px; font-weight: 400; color: var(--text-secondary); margin-bottom: 20px; }
+.hero-meta { display: flex; gap: 25px; flex-wrap: wrap; font-size: 14px; color: var(--text-secondary); }
+.hero-meta span { display: flex; align-items: center; gap: 6px; }
+
+/* Section */
+section { margin: 60px 0; }
+section h2 {
+  font-size: 26px; font-weight: 700; color: var(--accent);
+  border-bottom: 2px solid var(--border); padding-bottom: 12px; margin-bottom: 25px;
+}
+section h3 {
+  font-size: 20px; font-weight: 600; color: var(--text-primary);
+  margin: 30px 0 15px;
+}
+
+/* Key Numbers */
+.key-numbers { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; margin: 25px 0; }
+.kn-card {
+  background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px;
+  padding: 22px 18px; text-align: center;
+}
+.kn-value { font-size: 36px; font-weight: 800; color: var(--accent); line-height: 1.2; }
+.kn-label { font-size: 13px; color: var(--text-secondary); margin-top: 6px; }
+
+/* Quote / Highlight Box */
+.quote-box {
+  background: rgba(45,212,191,0.08); border-left: 4px solid var(--accent);
+  border-radius: 0 10px 10px 0; padding: 18px 24px; margin: 20px 0;
+  font-style: italic; color: var(--text-secondary);
+}
+.callout {
+  background: rgba(45,212,191,0.06); border: 1px solid var(--border); border-radius: 12px;
+  padding: 18px 22px; margin: 20px 0;
+}
+.callout.warn { background: rgba(251,191,36,0.06); border-color: rgba(251,191,36,0.3); }
+.callout.success { background: rgba(52,211,153,0.06); border-color: rgba(52,211,153,0.3); }
+.callout .callout-title { font-weight: 700; margin-bottom: 8px; }
+
+/* Data Table */
+.data-table {
+  width: 100%; border-collapse: collapse; margin: 20px 0; font-size: 14px;
+}
+.data-table th {
+  background: var(--bg-card); color: var(--accent); padding: 12px 16px;
+  text-align: left; font-weight: 600; border-bottom: 2px solid var(--border);
+}
+.data-table td {
+  padding: 10px 16px; border-bottom: 1px solid var(--border);
+}
+.data-table tr:hover td { background: rgba(45,212,191,0.05); }
+
+/* Lists */
+ul, ol { padding-left: 22px; margin: 12px 0; }
+li { margin: 6px 0; }
+.tag {
+  display: inline-block; background: rgba(45,212,191,0.15); color: var(--accent);
+  border: 1px solid var(--border); border-radius: 6px; padding: 2px 10px;
+  font-size: 12px; font-weight: 600; margin: 2px 4px 2px 0;
+}
+.tag.warn { background: rgba(251,191,36,0.12); color: var(--warn); border-color: rgba(251,191,36,0.3); }
+
+/* Charts */
+.chart-box { background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 20px; margin: 20px 0; }
+.chart-box canvas { max-height: 320px; }
+
+/* Scoring Bars */
+.score-row { display: flex; align-items: center; gap: 14px; margin: 12px 0; }
+.score-label { width: 170px; font-size: 14px; color: var(--text-secondary); flex-shrink: 0; text-align: right; }
+.score-track { flex: 1; height: 10px; background: rgba(255,255,255,0.08); border-radius: 5px; overflow: hidden; }
+.score-fill { height: 100%; background: linear-gradient(90deg, var(--accent-dim), var(--accent)); border-radius: 5px; }
+.score-val { width: 55px; font-size: 14px; font-weight: 700; color: var(--accent); flex-shrink: 0; }
+
+footer {
+  margin-top: 80px; padding-top: 25px; border-top: 1px solid var(--border);
+  font-size: 13px; color: var(--text-secondary); text-align: center;
+}
+
+@media (max-width: 860px) {
+  .toc { display: none; }
+  .main { margin-left: 0; padding: 0 20px 60px; }
+  .hero { padding: 30px 22px; }
+  .hero h1 { font-size: 24px; }
+  .score-label { width: 110px; font-size: 12px; }
+}
+</style>
+</head>
+<body>
+
+<nav class="toc">
+  <div class="toc-title">目录</div>
+  <a href="#overview">一、职位概览</a>
+  <a href="#company">二、ING 基本盘</a>
+  <a href="#financials">三、财务健康度</a>
+  <a href="#rating">四、信用评级</a>
+  <a href="#singapore">五、新加坡业务</a>
+  <a href="#deep-team">六、深度:LM&MM 团队与流动性业务</a>
+  <a href="#deep-interview">七、深度:面试流程与备战</a>
+  <a href="#reputation">八、雇主口碑与薪酬</a>
+  <a href="#assessment">九、综合评估</a>
+  <a href="#action">十、申请与下一步</a>
+</nav>
+
+<div class="main">
+
+  <header class="hero">
+    <span class="hero-badge">ING BANK · 新加坡</span>
+    <h1>Trader, Liquidity Management &amp; Money Markets</h1>
+    <h2>ING 集团司库(新加坡)流动性管理 &amp; 货币市场交易员 — 背景 + 深度方向研报</h2>
+    <div class="hero-meta">
+      <span>📍 新加坡</span>
+      <span>📅 发布 2026-08-14</span>
+      <span>🆔 REQ-10119816</span>
+      <span>🏢 Group Treasury</span>
+    </div>
+  </header>
+
+  <!-- ============ 1. 职位概览 ============ -->
+  <section id="overview">
+    <h2>一、职位概览</h2>
+
+    <div class="key-numbers">
+      <div class="kn-card">
+        <div class="kn-value">3</div>
+        <div class="kn-label">覆盖市场(新加坡/香港/东京)</div>
+      </div>
+      <div class="kn-card">
+        <div class="kn-value">3+</div>
+        <div class="kn-label">经验要求(年)</div>
+      </div>
+      <div class="kn-card">
+        <div class="kn-value">VBA</div>
+        <div class="kn-label">必备技能(Excel 精通)</div>
+      </div>
+      <div class="kn-card">
+        <div class="kn-value">MAS</div>
+        <div class="kn-label">对接央行(HKMA/BOJ)</div>
+      </div>
+    </div>
+
+    <table class="data-table">
+      <tr><th style="width:160px;">维度</th><th>内容</th></tr>
+      <tr><td>公司</td><td>ING Bank N.V.(荷兰国际集团),ING Wholesale Banking 新加坡分支</td></tr>
+      <tr><td>部门</td><td>Group Treasury (GT) Singapore → <strong>LM&amp;MM 团队</strong>(Liquidity Management &amp; Money Market)</td></tr>
+      <tr><td>工作范围</td><td>ING 新加坡、香港、东京的流动性与货币市场交易与执行</td></tr>
+      <tr><td>核心职责</td><td>日现金流/外汇头寸监控、内外部融资定价执行、FX/IR 衍生品交易、流动性/利率限额管理</td></tr>
+      <tr><td>外部对手方</td><td>MAS、HKMA、BOJ;货币市场、CP/CD 发行、HQLA 投资、FX</td></tr>
+      <tr><td>必备要求</td><td>金融/商科/经济学位;3 年以上经验;Excel 含 VBA;强沟通与综合分析;主动独立 + 团队协作</td></tr>
+      <tr><td>加分项</td><td>金融市场深度知识(FX/MM 产品)、Bloomberg、Treasury/Markets 相关经验</td></tr>
+      <tr><td>官方入口</td><td><a href="https://ing.wd3.myworkdayjobs.com/ICSGBLCOR/job/Singapore/Trader--Liquidity-Management---Money-Markets_REQ-10119816-1/apply" style="color:var(--accent);">ING Workday 申请页</a></td></tr>
+    </table>
+
+    <div class="callout success">
+      <div class="callout-title">一句话解读</div>
+      这是 ING 亚太<strong>核心资金平台</strong>的前台交易岗——管着三地分行的钱袋子,直接对三大央行操作。不是销售岗,是银行的"流动性守门员"。含金量高,但要求对 MM/FX 产品和监管框架有真功夫。
+    </div>
+  </section>
+
+  <!-- ============ 2. ING 基本盘 ============ -->
+  <section id="company">
+    <h2>二、ING 基本盘</h2>
+
+    <table class="data-table">
+      <tr><th style="width:160px;">项目</th><th>内容</th></tr>
+      <tr><td>全称</td><td>ING Groep N.V.</td></tr>
+      <tr><td>总部</td><td>荷兰阿姆斯特丹(1762 年起源,现法人 1900 年)</td></tr>
+      <tr><td>业务</td><td>零售银行(荷比卢为主)+ 批发银行(全球 40+ 国家)</td></tr>
+      <tr><td>规模</td><td>员工 62,770;总资产 <strong>$1.25 万亿 / €1.14 万亿</strong></td></tr>
+      <tr><td>客户</td><td>3,700 万零售 + 批发客户</td></tr>
+      <tr><td>市场地位</td><td>Fortune Global 500 <strong>#187</strong>;欧洲最大数字银行之一</td></tr>
+      <tr><td>CEO</td><td>Steven van Rijswijk(员工认可度 88–89%)</td></tr>
+      <tr><td>上市</td><td>ING(ADR,纽交所)/ INGA(阿姆斯特丹)</td></tr>
+    </table>
+
+    <p style="color:var(--text-secondary);">
+      1990 年由荷兰两家百年机构合并而来;2008 金融危机后分拆保险业务(现 NN Group),专注银行主业。2020 年代剥离低效零售市场,战略聚焦欧洲核心 + 亚太批发银行。
+    </p>
+  </section>
+
+  <!-- ============ 3. 财务健康度 ============ -->
+  <section id="financials">
+    <h2>三、财务健康度(2026 上半年)</h2>
+
+    <div class="key-numbers">
+      <div class="kn-card">
+        <div class="kn-value" style="font-size:28px;">$1,020亿</div>
+        <div class="kn-label">市值(ADR,8/16)</div>
+      </div>
+      <div class="kn-card">
+        <div class="kn-value" style="font-size:28px;">+13.0%</div>
+        <div class="kn-label">Q2 营收增速</div>
+      </div>
+      <div class="kn-card">
+        <div class="kn-value" style="font-size:28px;">+19.2%</div>
+        <div class="kn-label">Q2 净利增速</div>
+      </div>
+      <div class="kn-card">
+        <div class="kn-value" style="font-size:28px;">13.6%</div>
+        <div class="kn-label">ROE</div>
+      </div>
+    </div>
+
+    <div class="chart-box">
+      <canvas id="chartFinancials"></canvas>
+    </div>
+
+    <table class="data-table">
+      <tr><th>指标</th><th>数值</th><th>解读</th></tr>
+      <tr><td>市值</td><td>~$1,020亿(ADR)/ €946亿</td><td>52 周区间 $23.63–36.24</td></tr>
+      <tr><td>总资产</td><td>$1.25 万亿</td><td>资产负债率 95.6%(银行常态)</td></tr>
+      <tr><td>2026Q2 营收</td><td>$73.1 亿</td><td>同比 +13.0%</td></tr>
+      <tr><td>2026Q2 净利润</td><td>$22.6 亿</td><td>同比 +19.2%,净利率 31%</td></tr>
+      <tr><td>ROE</td><td>13.6%</td><td>良好,欧洲大行中游偏上</td></tr>
+      <tr><td>PE / PB</td><td>11.7x / 1.56x</td><td>估值合理偏低</td></tr>
+      <tr><td>股息率</td><td>~1.9%</td><td>定期分红 + 回购</td></tr>
+    </table>
+
+    <div class="callout success">
+      <div class="callout-title">基本面评价</div>
+      稳健的优等生。住宅按揭占贷款约 50%,不良率 ~1.8%(2020 年以来持续低于 2%),贷款/存款比 &lt;100%——低风险经营模型 + 高资本充足,作为雇主的<strong>财务稳定性拉满</strong>。
+    </div>
+  </section>
+
+  <!-- ============ 4. 信用评级 ============ -->
+  <section id="rating">
+    <h2>四、信用评级(四大机构,展望全稳定)</h2>
+
+    <div class="chart-box">
+      <canvas id="chartRating"></canvas>
+    </div>
+
+    <table class="data-table">
+      <tr><th>机构</th><th>ING Bank</th><th>ING Groep(控股)</th><th>更新</th></tr>
+      <tr><td>Fitch</td><td><strong>AA-</strong></td><td>A+</td><td>2026-05(近期上调)</td></tr>
+      <tr><td>Moody's</td><td>Aa3(存款)/ A1(无担保)</td><td>Baa1</td><td>2025-06</td></tr>
+      <tr><td>S&amp;P</td><td><strong>A+</strong></td><td>A-</td><td>2024-06</td></tr>
+      <tr><td>Scope</td><td>AA-</td><td>A+</td><td>2026-05</td></tr>
+    </table>
+
+    <p style="color:var(--text-secondary);">
+      ING Bank 本体为投资级<strong>头部评级</strong>(AA- 档),集团层面也保持 A 档。资金成本低 → 融资渠道广 → 流动性管理压力小于弱评级行。
+    </p>
+  </section>
+
+  <!-- ============ 5. 新加坡业务 ============ -->
+  <section id="singapore">
+    <h2>五、新加坡业务布局</h2>
+
+    <div class="key-numbers">
+      <div class="kn-card">
+        <div class="kn-value" style="font-size:28px;">1987</div>
+        <div class="kn-label">进入新加坡</div>
+      </div>
+      <div class="kn-card">
+        <div class="kn-value" style="font-size:28px;">11</div>
+        <div class="kn-label">覆盖市场(亚太)</div>
+      </div>
+      <div class="kn-card">
+        <div class="kn-value" style="font-size:28px;">300+</div>
+        <div class="kn-label">金融专家</div>
+      </div>
+      <div class="kn-card">
+        <div class="kn-value" style="font-size:28px;">区域总部</div>
+        <div class="kn-label">亚太批发银行 HQ</div>
+      </div>
+    </div>
+
+    <ul>
+      <li><strong>1987 年</strong>进入新加坡,是 ING 亚太批发银行<strong>区域总部</strong></li>
+      <li>覆盖 <strong>11 个市场</strong>:澳洲、中国、香港、印度、印尼、日本、菲律宾、新加坡、韩国、台湾、越南</li>
+      <li>自称<strong>亚洲最大批发银行分行</strong>,300+ 金融专家</li>
+      <li>战略参股:北京银行 13%、泰国 TMBThanachart 30%</li>
+      <li>业务线:Financial Markets、Strategic Products、Sectors、Lending、Transaction Services</li>
+    </ul>
+
+    <div class="callout warn">
+      <div class="callout-title">关键洞察</div>
+      根据 ING 香港披露文件,<strong>区域司库(Regional Treasury)位于新加坡</strong>,负责协调分行流动性管理并支持全球资金战略。也就是说——这个岗位就在区域司库的核心位置,不是边角料。
+    </div>
+  </section>
+
+  <!-- ============ 6. 深度:LM&MM 团队 ============ -->
+  <section id="deep-team">
+    <h2>六、深度聚焦:LM&amp;MM 团队与流动性业务</h2>
+
+    <h3>6.1 团队定位</h3>
+    <p>
+      LM&amp;MM(Liquidity Management &amp; Money Market)是 ING <strong>集团司库(Group Treasury)</strong>体系中的交易执行团队,职责一句话概括:<strong>确保银行始终符合内外流动性限额</strong>。该岗位嵌入 GT Singapore 的 LM&amp;MM 团队,负责新港日三地。
+    </p>
+    <p>
+      ING 集团司库的流动性管理覆盖五大领域(据 ING 香港披露文件):
+    </p>
+    <ol>
+      <li><strong>日间流动性风险</strong>(intraday)</li>
+      <li><strong>短期现金管理</strong>(隔夜及明日/次日)</li>
+      <li><strong>资金风险</strong>(1 周至 1 年内)</li>
+      <li><strong>结构性流动性风险</strong>(1 年以上)</li>
+      <li><strong>压力测试</strong></li>
+    </ol>
+    <p style="color:var(--text-secondary);">
+      治理上:集团司库在资产负债管理委员会(ALCO)与市场风险部门监督下按限额执行;本地 ALCO 审批自集团 ALCO 分配的风险偏好限额,并叠加本地监管要求。
+    </p>
+
+    <h3>6.2 日常职责矩阵</h3>
+    <table class="data-table">
+      <tr><th>职责域</th><th>具体工作</th></tr>
+      <tr><td>现金与流动性</td><td>多币种日现金流/流动性头寸管理,确保资金充足与运营效率</td></tr>
+      <tr><td>内外部融资</td><td>内部融资交易定价执行,跨业务单元/实体协调融资活动</td></tr>
+      <tr><td>交易执行</td><td>按批准的司库政策与限额,执行 FX、货币市场、流动性交易</td></tr>
+      <tr><td>预测与监控</td><td>监控/预测短中期流动性需求,支持业务与监管需要</td></tr>
+      <tr><td>合规与风险</td><td>确保符合监管流动性要求与内部风控框架;审核司库/流动性/风险报告并升级重大事项</td></tr>
+      <tr><td>政策响应</td><td>评估监管、市场、政策变化对司库活动的影响并给出建议</td></tr>
+      <tr><td>跨部门协作</td><td>与 Finance、Risk、业务条线协作流动性/融资/资产负债表管理</td></tr>
+      <tr><td>优化项目</td><td>参与司库流程优化、管理信息与决策支持、专项项目</td></tr>
+    </table>
+
+    <h3>6.3 货币市场交易员业务全景</h3>
+    <p>同类岗位(IN 团对比 Northern Trust / Absa / 招商永隆)揭示的完整业务矩阵:</p>
+    <table class="data-table">
+      <tr><th>业务线</th><th>工具 / 市场</th><th>作用</th></tr>
+      <tr><td>存款 / 同业</td><td>同业拆借/存放、定期存款、Nostro 账户管理</td><td>短端资金头寸平衡</td></tr>
+      <tr><td>回购</td><td>Repo / Reverse Repo</td><td>抵押融资 + 流动性注入</td></tr>
+      <tr><td>短债发行</td><td>CP(商业票据)、CD/NCD(存单)发行</td><td>多样化资金来源、压资金成本</td></tr>
+      <tr><td>HQLA 组合</td><td>国债/主权债、准主权、机构债、Covered Bond、ABS</td><td>满足 LCR,储备优质流动性资产</td></tr>
+      <tr><td>FX 工具</td><td>FX Spot、FX Swap、Cross-Currency Swap</td><td>跨币种融资 + 抛补</td></tr>
+      <tr><td>IR 衍生品</td><td>IRS、FRAs</td><td>利率敞口对冲</td></tr>
+      <tr><td>央行操作</td><td>MAS 常备便利、HKMA 贴现窗、BOJ 操作</td><td>应急流动性 + 结算安全</td></tr>
+      <tr><td>基准贡献</td><td>SORA / SOFR 等基准报价</td><td>市场基础设施角色</td></tr>
+    </table>
+
+    <div class="callout">
+      <div class="callout-title">新加坡本地利率基准</div>
+      2013 年 SOR 丑闻后,MAS 主导向 <strong>SORA</strong>(新加坡隔夜平均利率)过渡,2024 年 SORA 成为新加坡元新基准。ING 作为本地持牌银行,其 LM&amp;MM 团队直接参与 SORA 资金市场交易与流动性传导——面试时能说出这条监管脉络是加分项。
+    </div>
+
+    <h3>6.4 监管框架(LCR / NSFR / MLA)</h3>
+    <table class="data-table">
+      <tr><th>监管要求</th><th>MAS 通知</th><th>基准要求</th><th>本质</th></tr>
+      <tr><td>LCR 流动性覆盖率</td><td>MAS Notice 649</td><td>新加坡元 LCR ≥ 100%;全币种 LCR ≥ 100%(相关银行)</td><td>30 天压力期内高流动性资产 ≥ 净现金流出</td></tr>
+      <tr><td>NSFR 净稳定资金比率</td><td>MAS Notice 652</td><td>全币种 NSFR ≥ 100%</td><td>1 年期稳定资金 ≥ 长期资产,防期限错配</td></tr>
+      <tr><td>MLA 最低流动资产</td><td>MAS Notice 649</td><td>非 D-SIB 可选;SGD/全币种 ≥ 16% 合格负债</td><td>替代性流动性框架</td></tr>
+      <tr><td>披露</td><td>Notice 651 / 653</td><td>Pillar 3 LCR/NSFR 披露</td><td>市场透明度</td></tr>
+    </table>
+    <p style="color:var(--text-secondary); font-size:14px;">
+      Note:MAS Notice 649 2026 年修订版自 2026-09-01 生效;加密资产审慎处理推迟至 2027 年及以后。
+    </p>
+
+    <h3>6.5 岗位含金量评估</h3>
+    <div class="score-row"><div class="score-label">平台背书(三地央行对手方)</div><div class="score-track"><div class="score-fill" style="width:95%;"></div></div><div class="score-val">9.5</div></div>
+    <div class="score-row"><div class="score-label">技能广度(FX+MM+IR+监管)</div><div class="score-track"><div class="score-fill" style="width:90%;"></div></div><div class="score-val">9.0</div></div>
+    <div class="score-row"><div class="score-label">职业路径(司库/交易/资金)</div><div class="score-track"><div class="score-fill" style="width:85%;"></div></div><div class="score-val">8.5</div></div>
+    <div class="score-row"><div class="score-label">市场薪酬吸引力</div><div class="score-track"><div class="score-fill" style="width:55%;"></div></div><div class="score-val">5.5</div></div>
+
+    <div class="callout warn">
+      <div class="callout-title">职业路径视角</div>
+      这类岗位的经典出口:Group Treasury 内晋升(Desk Head / 结构性融资)、跳到同业做同类岗位、或转向银行资产负债管理(ALM)/Treasury 中台。金融科技与数字化资金管理也提供了新出口。对想扎根 Singapore Treasury/Markets 圈子的人,这是<strong>正确的入场券</strong>。
+    </div>
+  </section>
+
+  <!-- ============ 7. 深度:面试流程 ============ -->
+  <section id="deep-interview">
+    <h2>七、深度聚焦:ING 面试流程与备战</h2>
+
+    <h3>7.1 典型面试流程(参照 ING FM 校招 + Glassdoor 数据)</h3>
+    <p>ING Financial Markets 官方公布的 Graduate 选拔流程,可外推到社招结构:</p>
+    <table class="data-table">
+      <tr><th>轮次</th><th>内容</th><th>考察点</th></tr>
+      <tr><td>1. 在线申请</td><td>CV + 动机信</td><td>简历关:匹配度、关键技能关键词</td></tr>
+      <tr><td>2. HR / 文化面</td><td>与团队成员的 <strong>Orange Code</strong> 面试</td><td>文化契合度、行为问题</td></tr>
+      <tr><td>3. 业务面</td><td>与 desk 资深代表(1–2 轮)</td><td>金融市场知识、技能、动机、案例</td></tr>
+      <tr><td>4. 管理面</td><td>与 FM 管理层 / 部门负责人</td><td>综合判断、战略视野、文化</td></tr>
+    </table>
+    <p style="color:var(--text-secondary); font-size:14px;">
+      Glassdoor 数据:ING 面试 75% 正面评价,平均难度 3.25/5,周期约 2–4 周(社招复杂岗位可达 4–8 周)。常见环节:行为面试、专业案例、在线认知测试、展示/汇报。
+    </p>
+
+    <h3>7.2 ING 企业文化:Orange Code</h3>
+    <div class="quote-box">
+      "Take it on and make it happen · Help others to be successful · Stay a step ahead"<br>
+      —— 接受挑战并落地;成就他人;始终保持领先一步。
+    </div>
+    <p>
+      ING 强调的三大行为:主动性(ownership)、协作(help others succeed)、前瞻性(stay ahead)。面试中的行为问题几乎都以这三个维度为标尺设计。
+    </p>
+
+    <h3>7.3 典型面试题清单</h3>
+
+    <h4 style="color:var(--accent); margin:20px 0 10px;">技术 / 专业题</h4>
+    <table class="data-table">
+      <tr><th style="width:60%;">问题</th><th>应答要点</th></tr>
+      <tr><td>什么是 LCR / NSFR?如何影响日常资金管理?</td><td>定义 + MAS Notice 649/652 + 对 HQLA 储备与融资期限结构的影响</td></tr>
+      <tr><td>你如何管理多币种日现金流头寸?</td><td>Nostro 监控、隔夜资金平衡、FX swap 跨币种调拨、时区差异</td></tr>
+      <tr><td>CP / CD 发行如何定价?</td><td>基准(SORA)+ 信用利差 + 供需 + 自身信用评级影响</td></tr>
+      <tr><td>SORA 与旧基准 SOR 的区别与传导机制?</td><td>无风险隔夜基准、OIS 定价、货币市场传导链条</td></tr>
+      <tr><td>如何为银行平衡"流动性安全"与"资金成本"?</td><td>分层 HQLA、阶梯化到期、成本收益权衡、限额内优化</td></tr>
+      <tr><td>面对市场压力(如央行加息),司库的第一反应?</td><td>现金流预演、融资渠道多元化、限额压力测试、降杠杆</td></tr>
+      <tr><td>VBA 中你做过什么自动化?</td><td>报表自动化、头寸汇总、监控提醒——提前准备好项目例子</td></tr>
+      <tr><td>Bloomberg 常用功能有哪些?</td><td>MMKT、ALLQ、SPD、CPF 等功能线,展示真实使用经验</td></tr>
+    </table>
+
+    <h4 style="color:var(--accent); margin:20px 0 10px;">行为 / 文化题</h4>
+    <table class="data-table">
+      <tr><th style="width:60%;">问题</th><th>应答要点</th></tr>
+      <tr><td>为什么离开现公司 / 换岗?为什么选 ING?</td><td>贴合 Orange Code;强调流动性业务兴趣 + 亚太平台</td></tr>
+      <tr><td>讲一次你主动扛起任务并落地的经历</td><td>STAR 结构;突出 ownership 与结果量化</td></tr>
+      <tr><td>如何与风险/中台部门协作产生摩擦时?</td><td>展示"Help others to be successful",沟通与妥协</td></tr>
+      <tr><td>交易压力下如何做决策?</td><td>限额内自主、超限升级、留痕透明(ING 合规文化)</td></tr>
+      <tr><td>你怎么看待 ING 的数字化转型?</td><td>数字银行领先 + 司库数字化/API 化趋势</td></tr>
+    </table>
+
+    <div class="callout">
+      <div class="callout-title">备战建议</div>
+      <ul>
+        <li><strong>技术短板</strong>:补 SORA 传导、LCR/NSFR 计算逻辑、CP/CD 定价机制三个模块</li>
+        <li><strong>工具</strong>:VBA 准备 1–2 个真实自动化案例;Bloomberg 若无经验,至少熟悉功能名称</li>
+        <li><strong>文化</strong>:把每段经历都能往 Orange Code 三条行为上靠</li>
+        <li><strong>市场观感</strong>:关注 MAS 最新政策(如 Notice 649 修订 2026-09 生效)和新加坡利率走势</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ 8. 雇主口碑 ============ -->
+  <section id="reputation">
+    <h2>八、雇主口碑与薪酬水平</h2>
+
+    <h3>8.1 Glassdoor 口碑(6,000+ 条评论)</h3>
+    <div class="chart-box">
+      <canvas id="chartGlassdoor"></canvas>
+    </div>
+
+    <table class="data-table">
+      <tr><th>维度</th><th>评分</th><th>说明</th></tr>
+      <tr><td>总体</td><td><strong>4.0/5</strong></td><td>83–84% 推荐,高于金融服务业均值 3.7</td></tr>
+      <tr><td>工作生活平衡</td><td>4.1</td><td>口碑最好项</td></tr>
+      <tr><td>文化与价值观</td><td>4.0</td><td></td></tr>
+      <tr><td>多样性 / 包容</td><td>4.2</td><td></td></tr>
+      <tr><td>薪酬福利</td><td>3.9</td><td></td></tr>
+      <tr><td>职业机会</td><td>3.7</td><td></td></tr>
+      <tr><td>高管团队</td><td>3.5</td><td>最弱项</td></tr>
+    </table>
+
+    <p>
+      <strong>正面</strong>:WLB 好、同事友善、培训体系多、文化尊重、灵活办公<br>
+      <strong>负面</strong>:薪酬非市场顶尖(新加坡评论直言 "Not great paymaster")、加薪幅度低、部分团队管理参差("if you have a good manager, your life in ing will be good")、内部政治
+    </p>
+
+    <h3>8.2 薪酬参考(新加坡 Trader / 资金市场)</h3>
+    <div class="chart-box">
+      <canvas id="chartSalary"></canvas>
+    </div>
+
+    <table class="data-table">
+      <tr><th>层级</th><th>月薪范围</th><th>年化估算</th></tr>
+      <tr><td>入门 Trader</td><td>S$4–7k</td><td>S$48–84k</td></tr>
+      <tr><td><strong>中段 Trader(本岗位定位)</strong></td><td><strong>S$7–15k</strong></td><td><strong>S$84–180k + bonus</strong></td></tr>
+      <tr><td>资深 Trader</td><td>S$15k+</td><td>S$180–300k+</td></tr>
+      <tr><td>Treasury Manager 中位</td><td>—</td><td>~S$100k/年(Payscale)</td></tr>
+    </table>
+    <p style="color:var(--text-secondary); font-size:14px;">
+      参考:Glassdoor 显示 ING 纽约 Rates 交易员年薪 $230–270k;新加坡按比例折算。该岗位要求 3 年经验,属中段,合理总包区间 <strong>S$10–20万/年(含 bonus)</strong>,具体看谈判与奖金池。
+    </p>
+  </section>
+
+  <!-- ============ 9. 综合评估 ============ -->
+  <section id="assessment">
+    <h2>九、综合评估</h2>
+
+    <div class="callout success">
+      <div class="callout-title">加分面</div>
+      <ul>
+        <li>雇主财务底盘扎实、评级顶格(AA-)——稳定性拉满</li>
+        <li>亚太总部核心岗,直接对接三大央行,平台背书强</li>
+        <li>WLB 优于同业大行,文化口碑好,离职率可控</li>
+        <li>数字银行领导者,司库数字化有发展空间</li>
+      </ul>
+    </div>
+
+    <div class="callout warn">
+      <div class="callout-title">注意面</div>
+      <ul>
+        <li>ING 薪酬在新加坡不算顶尖(对比美资大行),谈薪空间要争取</li>
+        <li>高管/管理口碑参差,进组前尽量摸清 LM&amp;MM 团队氛围(LinkedIn 找现/前员工)</li>
+        <li>职业机会评分 3.7 一般,需评估内部晋升通道与 desk 规模</li>
+        <li>交易岗节奏:三地时区覆盖,日间交易与盯盘强度需有心理预期</li>
+      </ul>
+    </div>
+
+    <h3>决策速览</h3>
+    <table class="data-table">
+      <tr><th>适合你的条件</th><th>信号</th></tr>
+      <tr><td>想在 Treasury/Markets 圈子扎根</td><td>✅ 强契合</td></tr>
+      <tr><td>追求 WLB + 稳定平台</td><td>✅ 契合</td></tr>
+      <tr><td>追求市场顶尖薪酬</td><td>⚠️ 需谈判,可能低于美资大行</td></tr>
+      <tr><td>有 FX/MM/司库经验 + VBA</td><td>✅ 强匹配,直接投</td></tr>
+      <tr><td>完全无交易/资金经验</td><td>⚠️ 大概率不达门槛,考虑先积累</td></tr>
+    </table>
+  </section>
+
+  <!-- ============ 10. 申请 ============ -->
+  <section id="action">
+    <h2>十、申请与下一步</h2>
+
+    <div class="callout">
+      <div class="callout-title">官方申请入口</div>
+      <a href="https://ing.wd3.myworkdayjobs.com/ICSGBLCOR/job/Singapore/Trader--Liquidity-Management---Money-Markets_REQ-10119816-1/apply" style="color:var(--accent);">ING Workday — Trader, Liquidity Management &amp; Money Markets (REQ-10119816)</a><br>
+      <span style="color:var(--text-secondary); font-size:14px;">备选:ING 官网招聘页 careers.ing.com → Singapore → 搜索 "REQ-10119816"</span>
+    </div>
+
+    <h3>可立即做的下一步</h3>
+    <ul>
+      <li><strong>匹配度分析</strong>:对照你的履历逐条过"必备/加分要求",列出证据点</li>
+      <li><strong>申请材料</strong>:定制 CV + 动机信(贴合 Orange Code 三条行为)</li>
+      <li><strong>面试演练</strong>:按 7.3 题库过一轮,重点补 SORA / LCR / NSFR / CP-CD 定价</li>
+      <li><strong>人脉摸底</strong>:LinkedIn 联系 ING GT Singapore 现/前员工,摸团队氛围</li>
+    </ul>
+  </section>
+
+  <footer>
+    <p>ING 深度研报 · 数据截至 2026-08-18 · 数据来源:ING 官网招聘页、ING 财务披露、ING 香港中期披露、MAS、Glassdoor、Payscale、IMF</p>
+    <p>本报告仅供研究参考,不构成求职/投资建议。</p>
+  </footer>
+
+</div>
+
+<script>
+Chart.defaults.color = '#99f6e4';
+Chart.defaults.borderColor = 'rgba(45,212,191,0.15)';
+
+// 3. 财务指标
+new Chart(document.getElementById('chartFinancials'), {
+  type: 'bar',
+  data: {
+    labels: ['2026Q2 营收(亿美元)', '2026Q2 净利(亿美元)', 'ROE(%)', 'PE(x)', 'PB(x)'],
+    datasets: [{
+      label: '数值',
+      data: [73.1, 22.6, 13.6, 11.7, 1.56],
+      backgroundColor: 'rgba(45,212,191,0.7)',
+      borderColor: '#2dd4bf', borderWidth: 1, borderRadius: 6
+    }]
+  },
+  options: { plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true } } }
+});
+
+// 4. 评级映射
+const ratingMap = { 'AA': 17, 'AA-': 16, 'A+': 15, 'A': 14, 'A-': 13, 'Baa1': 12 };
+new Chart(document.getElementById('chartRating'), {
+  type: 'bar',
+  data: {
+    labels: ['ING Bank - Fitch', 'ING Bank - Scope', 'ING Bank - S&P', 'ING Bank - Moody\'s(存款)', 'ING Bank - Moody\'s(无担保)', 'Groep - Fitch', 'Groep - S&P', 'Groep - Moody\'s'],
+    datasets: [{
+      label: '评级数值化(AA=17 ... Baa1=12)',
+      data: [ratingMap['AA-'], ratingMap['AA-'], ratingMap['A+'], 16, 15, ratingMap['A+'], ratingMap['A-'], ratingMap['Baa1']],
+      backgroundColor: 'rgba(45,212,191,0.7)', borderColor: '#2dd4bf', borderWidth: 1, borderRadius: 6
+    }]
+  },
+  options: { indexAxis: 'y', plugins: { legend: { display: false } }, scales: { x: { min: 10, max: 18 } } }
+});
+
+// 8.1 Glassdoor 口碑
+new Chart(document.getElementById('chartGlassdoor'), {
+  type: 'radar',
+  data: {
+    labels: ['总体', '工作生活平衡', '文化与价值观', '多样性/包容', '薪酬福利', '职业机会', '高管团队'],
+    datasets: [{
+      label: 'ING Glassdoor 评分',
+      data: [4.0, 4.1, 4.0, 4.2, 3.9, 3.7, 3.5],
+      backgroundColor: 'rgba(45,212,191,0.25)', borderColor: '#2dd4bf', pointBackgroundColor: '#2dd4bf'
+    }, {
+      label: '金融服务业均值',
+      data: [3.7, 3.6, 3.6, 3.6, 3.5, 3.6, 3.4],
+      backgroundColor: 'rgba(251,191,36,0.15)', borderColor: '#fbbf24', borderDash: [5, 5], pointBackgroundColor: '#fbbf24'
+    }]
+  },
+  options: { scales: { r: { beginAtZero: false, min: 3, max: 4.5 } } }
+});
+
+// 8.2 薪酬区间(中段)
+new Chart(document.getElementById('chartSalary'), {
+  type: 'bar',
+  data: {
+    labels: ['入门 Trader', '中段 Trader(本岗)', '资深 Trader', 'Treasury Manager'],
+    datasets: [{
+      label: '年化下限(S$k)',
+      data: [48, 84, 180, 90],
+      backgroundColor: 'rgba(45,212,191,0.45)', borderColor: '#2dd4bf', borderWidth: 1, borderRadius: 6
+    }, {
+      label: '年化上限(S$k)',
+      data: [84, 180, 300, 110],
+      backgroundColor: 'rgba(45,212,191,0.85)', borderColor: '#2dd4bf', borderWidth: 1, borderRadius: 6
+    }]
+  },
+  options: { scales: { y: { beginAtZero: true } } }
+});
+
+// TOC active highlight
+const links = [...document.querySelectorAll('.toc a')];
+const secs = links.map(a => document.querySelector(a.getAttribute('href')));
+window.addEventListener('scroll', () => {
+  let cur = 0;
+  secs.forEach((s, i) => { if (s && s.getBoundingClientRect().top < 120) cur = i; });
+  links.forEach((a, i) => a.classList.toggle('active', i === cur));
+});
+</script>
+</body>
+</html>
