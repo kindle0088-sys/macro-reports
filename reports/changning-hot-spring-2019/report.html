@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>滇西昌宁柯街断裂与昌宁—孟连构造带温泉论文 · 中文全译</title>
+<style>
+:root{
+  --bg:#f5f4f0; --paper:#fffefb; --ink:#24211c; --sub:#5b574e;
+  --line:#dcd8cd; --accent:#8a5a2b; --accent-soft:#f3e9dc;
+  --blue:#2b5d78; --blue-soft:#e8f0f4; --green:#3d6b4f; --green-soft:#e9f1ea;
+  --red:#a03b32; --red-soft:#f7e9e6; --code:#f0eee7;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Noto Serif SC","Source Han Serif SC","Songti SC",Georgia,serif;
+  font-size:16px;line-height:1.85}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px 80px}
+header.hero{background:linear-gradient(135deg,#2f4f5e 0%,#3d6b4f 100%);color:#fff;
+  padding:48px 24px 40px;margin-bottom:0}
+header.hero .inner{max-width:1180px;margin:0 auto}
+header.hero .kicker{font-size:13px;letter-spacing:.18em;opacity:.85;font-family:system-ui,sans-serif}
+header.hero h1{font-size:30px;line-height:1.45;margin:14px 0 10px;font-weight:600}
+header.hero .en{font-size:15px;opacity:.9;font-style:italic;line-height:1.6;max-width:900px}
+header.hero .meta{margin-top:20px;display:flex;flex-wrap:wrap;gap:10px 24px;font-size:13px;
+  font-family:system-ui,sans-serif;opacity:.92}
+header.hero .meta b{font-weight:600}
+.layout{display:grid;grid-template-columns:230px 1fr;gap:32px;margin-top:32px;align-items:start}
+nav.toc{position:sticky;top:20px;background:var(--paper);border:1px solid var(--line);
+  border-radius:10px;padding:18px 16px;font-family:system-ui,sans-serif;font-size:13px;
+  max-height:calc(100vh - 40px);overflow:auto}
+nav.toc h3{margin:0 0 10px;font-size:13px;color:var(--accent);letter-spacing:.08em}
+nav.toc a{display:block;color:var(--sub);text-decoration:none;padding:4px 6px;border-radius:5px;
+  line-height:1.5}
+nav.toc a:hover{background:var(--accent-soft);color:var(--ink)}
+nav.toc a.sub{padding-left:18px;font-size:12px;opacity:.85}
+main{min-width:0}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:10px;
+  padding:28px 32px;margin-bottom:24px}
+h2{font-size:22px;margin:0 0 18px;padding-bottom:10px;border-bottom:2px solid var(--accent);
+  color:var(--accent);font-weight:600;scroll-margin-top:20px}
+h3{font-size:18px;margin:30px 0 12px;color:var(--blue);font-weight:600;scroll-margin-top:20px}
+h4{font-size:16px;margin:22px 0 8px;color:var(--green);font-weight:600}
+p{margin:0 0 14px;text-align:justify}
+.en-orig{color:var(--sub);font-size:13.5px;font-style:italic;border-left:3px solid var(--line);
+  padding:2px 0 2px 12px;margin:6px 0 14px;font-family:Georgia,serif;line-height:1.6}
+.note{background:var(--blue-soft);border-left:4px solid var(--blue);padding:14px 18px;
+  border-radius:0 8px 8px 0;font-size:14.5px;margin:16px 0;color:#20404f}
+.warn{background:var(--red-soft);border-left:4px solid var(--red);padding:14px 18px;
+  border-radius:0 8px 8px 0;font-size:14.5px;margin:16px 0}
+.tip{background:var(--green-soft);border-left:4px solid var(--green);padding:14px 18px;
+  border-radius:0 8px 8px 0;font-size:14.5px;margin:16px 0}
+table{border-collapse:collapse;width:100%;font-size:13.5px;margin:16px 0 8px;
+  font-family:system-ui,"Noto Sans SC",sans-serif}
+.table-wrap{overflow-x:auto;margin:18px 0}
+caption{caption-side:top;text-align:left;font-family:Georgia,serif;font-size:14px;
+  font-weight:600;color:var(--accent);padding:0 0 8px}
+th,td{border:1px solid var(--line);padding:7px 9px;text-align:center;white-space:nowrap}
+th{background:var(--accent-soft);color:#5a3d20;font-weight:600}
+tbody tr:nth-child(even){background:#faf9f5}
+td.name{text-align:left;font-weight:600;color:var(--blue)}
+caption .cn{display:block;font-family:"Noto Serif SC",serif;color:var(--sub);font-size:13px;font-weight:400}
+figure{margin:24px 0;text-align:center}
+figure img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:6px;background:#fff}
+figcaption{font-size:13px;color:var(--sub);margin-top:8px;font-family:system-ui,sans-serif}
+.map{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:18px 0}
+.mapitem{border:1px solid var(--line);border-radius:8px;padding:12px 14px;background:#fff;
+  font-family:system-ui,sans-serif;font-size:13.5px}
+.mapitem b{color:var(--accent)}
+.mapitem .py{color:var(--sub);font-style:italic;font-size:12.5px}
+.eq{background:var(--code);border:1px solid var(--line);border-radius:6px;padding:12px 16px;
+  font-family:Georgia,serif;font-size:16px;text-align:center;margin:14px 0}
+.refs{font-size:13.5px;font-family:system-ui,sans-serif;line-height:1.7}
+.refs li{margin-bottom:8px}
+.badge{display:inline-block;background:var(--accent-soft);color:#6b4722;border-radius:4px;
+  padding:1px 8px;font-size:12px;font-family:system-ui,sans-serif;margin-right:6px}
+.kv{font-family:system-ui,sans-serif;font-size:14px}
+.kv dt{font-weight:600;color:var(--accent);margin-top:10px}
+.kv dd{margin:2px 0 0 16px;color:var(--sub)}
+footer{text-align:center;color:var(--sub);font-size:13px;font-family:system-ui,sans-serif;
+  padding:30px 0 0}
+.tag{display:inline-block;padding:2px 9px;border-radius:20px;font-size:12px;
+  font-family:system-ui,sans-serif;margin-right:6px}
+.tag.a{background:var(--green-soft);color:var(--green)}
+.tag.b{background:var(--blue-soft);color:var(--blue)}
+@media(max-width:860px){
+  .layout{grid-template-columns:1fr}
+  nav.toc{position:static;max-height:none}
+  header.hero h1{font-size:23px}
+  .card{padding:20px 18px}
+}
+@media print{
+  body{background:#fff;font-size:12pt}
+  nav.toc{display:none}
+  .layout{display:block}
+  .card{border:none;padding:0;margin-bottom:24px}
+  header.hero{background:#2f4f5e !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<header class="hero">
+<div class="inner">
+<div class="kicker">AER · 2019 · 17(4):9007–9024 · 全文中文翻译</div>
+<h1>柯街断裂与昌宁—孟连构造带温泉的<br>地球化学特征、同位素组成及环境影响</h1>
+<div class="en">Geochemical Features, Isotope Compositions and Environmental Impacts of Hot Springs in Kejie Fault and Changning–Menglian Structural Belt</div>
+<div class="meta">
+<span><b>作者</b> Ba J. J. · Lyu Y.（通讯）· Pan M. · Zhang Q. Y. · Liang B.</span>
+<span><b>机构</b> 中国地质科学院岩溶地质研究所 / 自然资源部与广西岩溶动力学重点实验室，桂林 541004</span>
+<span><b>通讯邮箱</b> lvy@karst.ac.cn</span>
+<span><b>收稿</b> 2019-03-18　<b>录用</b> 2019-05-17</span>
+<span><b>DOI</b> 10.15666/aeer/1704_90079024</span>
+</div>
+</div>
+</header>
+
+<div class="wrap">
+<div class="layout">
+<nav class="toc">
+<h3>目录</h3>
+<a href="#about">译本说明与地名对照</a>
+<a href="#abstract">摘要与关键词</a>
+<a href="#intro">1 引言</a>
+<a href="#methods">2 材料与方法</a>
+<a href="#m1" class="sub">2.1 地质背景</a>
+<a href="#m2" class="sub">2.2 柯街断裂地质概况</a>
+<a href="#m3" class="sub">2.3 C-M 构造带地质概况</a>
+<a href="#m4" class="sub">2.4 样品分析</a>
+<a href="#results">3 结果</a>
+<a href="#r1" class="sub">3.1 柯街断裂地热控制区</a>
+<a href="#r2" class="sub">3.2 C-M 构造带地热控制区</a>
+<a href="#discuss">4 讨论</a>
+<a href="#d1" class="sub">4.1 冷热水混合特征</a>
+<a href="#d2" class="sub">4.2 氧同位素漂移与水岩作用</a>
+<a href="#d3" class="sub">4.3 热储温度</a>
+<a href="#concl">5 结论</a>
+<a href="#ack">致谢</a>
+<a href="#refs">参考文献（30 条）</a>
+<a href="#tables">数据表索引</a>
+</nav>
+
+<main>
+
+<section class="card" id="about">
+<h2>译本说明与地名对照</h2>
+<div class="tip">
+<b>翻译范围</b>：全文逐段完整翻译，含摘要、引言、材料与方法、结果、讨论、结论、致谢与全部 30 条参考文献；表格 1–9 完整转录并附中文表头；论文插图 1–11 已提取并嵌入。原文英文段落以小字斜体附在对应中文段落之后，便于核对。
+</div>
+
+<h3>采样点地名对照（依据你提供的手写标注）</h3>
+<p>论文正文使用拼音，截图上标注了中文地名。以下以截图标注为准，同一地点在原文中的不同拼写一并列出：</p>
+<div class="map">
+<div class="mapitem"><b>S1 · 卡斯河</b><br><span class="py">Kasihe / Kashe</span>　温泉群</div>
+<div class="mapitem"><b>S2 · 梁园</b><br><span class="py">Liangyuan</span>　温泉群</div>
+<div class="mapitem"><b>S3 · 橄榄河</b><br><span class="py">Ganlanhe / Ganlahe</span>　温泉群</div>
+<div class="mapitem"><b>S4 · 鸡飞</b><br><span class="py">Jifei</span>　温泉群（18 处泉）</div>
+<div class="mapitem"><b>S5 · 大地</b><br><span class="py">Dadi</span>　温泉</div>
+<div class="mapitem"><b>S6 · 酸溪</b><br><span class="py">Suanxi</span>　温泉</div>
+<div class="mapitem"><b>S7 · 地里</b><br><span class="py">Yudili</span>　温泉群</div>
+<div class="mapitem"><b>S8 · 下寨</b><br><span class="py">Xiazhai</span>　温泉</div>
+<div class="mapitem"><b>S9 · 清韵阁</b><br><span class="py">Qingyunge</span>　温泉</div>
+<div class="mapitem"><b>S10 · 小桥</b><br><span class="py">Xiaoqiao</span>　温泉（图 1 注释）</div>
+<div class="mapitem"><b>S11 · 陈家</b><br><span class="py">Chenjia</span>　温泉（图 1 注释）</div>
+</div>
+<div class="note">
+<b>截图标注的取舍</b>：手写红/绿勾叉是对数据可信度的个人批注（例如 S5、S6、S8 温度被标绿叉，多项离子被标红勾/绿叉）。这些批注不改变论文本身的数据，因此译文保留原表数值；文中仅在地名与表头中文译名上采用你的标注。若希望把勾叉含义也整理成一份"数据核对清单"，可以在此基础上继续加。
+</div>
+
+<h3>其他专名译法</h3>
+<table>
+<tbody>
+<tr><th>英文</th><th>中文</th><th>英文</th><th>中文</th></tr>
+<tr><td>Kejie Fault</td><td>柯街断裂</td><td>Changning County</td><td>昌宁县</td></tr>
+<tr><td>Changning–Menglian (C-M) Structural Belt</td><td>昌宁—孟连（C-M）构造带</td><td>Kejie Town</td><td>柯街镇</td></tr>
+<tr><td>Wenquan Town</td><td>温泉镇</td><td>Kasi Town</td><td>卡斯镇</td></tr>
+<tr><td>Baoshan Block</td><td>保山地块</td><td>Yangtze Block</td><td>扬子地块</td></tr>
+<tr><td>Baoshan–Zhenkang Block</td><td>保山—镇康地块</td><td>Lancangjiang Fault</td><td>澜沧江断裂</td></tr>
+<tr><td>Tengchong</td><td>腾冲</td><td>Rehai / Ruidian</td><td>热海 / 瑞滇</td></tr>
+<tr><td>Yunnan–Burma–Thailand–Malaysia microplate</td><td>滇缅泰马微板块</td><td>Paleo-Tethys Ocean</td><td>古特提斯洋</td></tr>
+</tbody>
+</table>
+
+<h3>公式还原说明</h3>
+<div class="warn">
+原文 PDF 的式 (1)–(3) 因字体编码问题提取为乱码。译文按正文定义与表 8、表 9 的数值反推还原为标准公式，并逐项验算一致：
+<br>· 式 (1) 高程效应：<span class="badge">验算 S2：−63.5 + (−2.6)×(1658.38−943)/100 = −82.1 ‰</span>
+<br>· 式 (2) 无蒸汽损失 SiO₂ 地温计：<span class="badge">验算 S2：1309/(5.19−lg48.26)−273.15 = 100.16 ℃</span>
+<br>· 式 (3) 玉髓地温计：<span class="badge">验算 S2：1032/(4.69−lg48.26)−273.15 = 70.11 ℃</span>
+</div>
+</section>
+
+<section class="card" id="abstract">
+<h2>摘要与关键词</h2>
+<p>为揭示中国滇西温泉的确切地球化学特征，本文综述了滇西昌宁县的地质背景，分析了受柯街断裂与昌宁—孟连（C-M）构造带控制的当地温泉的地球化学特征。在此基础上，作者探讨了氢（H）、氧（O）、碳（C）同位素、地热流体的补给来源、补给高程、循环路径与形成年龄，考察了地热流体运移过程中的主要化学作用（尤其是混合过程），并最终确定了研究区断裂控制型地热场的地球化学形成模式与地质背景。结果表明：这些温泉属于典型的断裂控制型地热资源；大气降水是温泉的主要补给来源；温泉既非火山成因也非岩浆成因；尽管活动性与成因略有差异，研究区东部和西部的温泉均接受了晚更新世之前的古降水补给。</p>
+<div class="en-orig">To disclose the exact geochemical features of the hot springs in western Yunnan, China, this paper reviews the geological settings of Changning County, western Yunnan, and analyzes the geochemical features of local hot springs, which are controlled by Kejie Fault and Changning-Menglian (C-M) Structural Belt. On this basis, the author explored the isotopes of H, O, C, recharge source, recharge elevation circulation path and formation age of the geothermal flow, examined the main chemical process in the geothermal flow movement, especially in the mixing process, and determined the geochemical formation model and geological settings of the fault-controlled geothermal field in the research area. The results show that the hot springs are typical fault-controlled geothermal resources; the meteoric water is the main supply source of the hot springs; the hot springs are neither volcanic nor magmatic; despite the slight difference in activities and formation causes, the hot springs in both western and eastern parts of the research area were recharged by paleo-precipitation recharge before Late Pleistocene.</div>
+<p><span class="badge">关键词</span>温泉；同位素；形成模式；地热资源；中国滇西</p>
+<div class="en-orig">Keywords: hot springs, isotopes, formation model, geothermal resources, western Yunnan, China</div>
+</section>
+
+<section class="card" id="intro">
+<h2>1　引言</h2>
+<p>世界拥有巨大的地热能储量，可望实现高效、稳定的发电。若加以合理利用，地热能能够促进节能减排、减缓全球变暖（Ahmadi 等，2018；Ba 等，2018；Mawarni 等，2018）。中国地热储量居世界第二位，其中大部分赋存于构造活动带与大型沉积盆地（Wang 等，2000；Guo，2012）。一般而言，大陆地壳的隆升区与沉降区富含低温地热资源，而中国西南的云南、西藏一带则分布有部分高温地热资源（Guo 等，2013）。</p>
+<div class="en-orig">The world boasts huge reserves of geothermal energy, which promises efficient, stable power generation. If properly utilized, geothermal energy could promote energy conservation, reduce carbon emissions and mitigate global warming. China is the second largest holder of geothermal reserves, most of which exist in tectonically active belts and large sedimentary basins. In general, there are abundant low-temperature geothermal resources in the uplift and subsidence areas of the continental crust, and some high-temperature ones across Yunnan and Tibet in southwestern China.</div>
+
+<p>在西藏与云南的交界地区，青藏高原东南缘的构造挤压自新生代以来塑造了岩石圈的热状态。该区大地热流值远超 70 mW/m²，在滇西腾冲达到 120.5 mW/m² 的峰值，为全球平均值（61.6 mW/m²）的两倍（Du 等，2005），体现出典型现代构造活动区的地热特征。区域热流（尤其是异常高地温）的分布与深大断裂的展布高度吻合。深大断裂控制着区域构造格架，影响次级构造带的形成与分布。例如，滇西断裂控制型地热资源具有规模大、埋藏浅、温度高的特点（Mongillo，2010；Ba 等，2018）。这些断裂还为岩浆侵入与对流创造了良好条件（Edmunds，2004；Olivier 等，2011），并提供了通往地幔深部热源的通道（Brown 等，2003；Lachenbruch 等，2013；Awaleh 等，2015）。该区共有 139 处温度高于 150 ℃ 的温泉，其中 49 处（35.3%）位于滇西。其中许多温泉与柯街断裂及其次级断裂上的水热活动点相对应。</p>
+<div class="en-orig">In the border areas between Tibet and Yunnan, the heat state of lithosphere has been shaped by the tectonically extrusion of the southeastern edge of Qinghai-Tibet Plateau since the Cenozoic era. The heat flow in this region far exceeds 70 mW/m2, and peaks at 120.5 mW/m2 in Tengchong, western Yunan Province, twice the global mean value (61.6 mW/m2). In the said region, there are 139 hot springs with temperatures above 150°C, including 49 (35.3%) in western Yunnan. Many of them correspond with the hydrothermally active spots along the Kejie Fault and its secondary faults.</div>
+
+<p>多年来，一些学者已探讨过滇西柯街断裂及邻近昌宁—孟连（C-M）构造带的分布特征、控热机理与构造成因模式（Wang 等，2000；Guo，2012；Ba 等，2018）。然而，迄今尚无人阐明该区温泉的确切地球化学特征，更未建立当地地热场的成因模式。</p>
+<div class="en-orig">Over the years, some scholars have explored the distribution features, heat control mechanism and conformation model of Kejie Fault and the nearby Changning-Menglian (C-M) Structural Belt in western Yunnan. However, none of them has explained the exact geochemical features of the hot springs in this region, not to mention creating a conformation model of the local geothermal field.</div>
+
+<p>为填补上述空白，本文综述滇西昌宁县的地质背景，分析当地温泉的化学特征，即水化学类型、相平衡、水—岩相互作用、径流与同位素特征，并讨论氢、氧、碳同位素、地热流体的补给来源、补给高程、循环路径与形成年龄。此外，作者考察了地热流体运移过程中的主要化学作用（尤其是混合过程），最终确定了研究区断裂控制型地热场的地球化学形成模式与地质背景。</p>
+<div class="en-orig">To fill in these gaps, this paper reviews the geological settings of Changning County, western Yunnan, analyzes the chemical features of local hot springs, namely, hydro-chemical type, phase equilibrium, water-rock interaction, flow runoff and isotope features, and discusses about the isotopes of H, O, C, recharge source, supply elevation circulation path and formation age of the geothermal flow. In addition, the author examined the main chemical process in the geothermal flow movement, especially in the mixing process, and finally determined the geochemical formation model and geological settings of the fault-controlled geothermal field in the research area.</div>
+</section>
+
+<section class="card" id="methods">
+<h2>2　材料与方法</h2>
+
+<h3 id="m1">2.1　地质背景</h3>
+<p>研究区位于滇西昌宁县，地势北高南低，山地与河谷呈南北向展布。研究区西部沿柯街断裂发育一个 U 形盆地（高程 840～2,525 m），年均气温 19.5 ℃，年降水量 960 mm；东部为昌宁盆地（高程 1,562～2,525 m），气候温和湿润，年均气温 14.9 ℃，年降水量 1,253.1 mm。</p>
+<div class="en-orig">Located in Changning County, western Yunnan, the research area is high in the north and low in the south, with mountains and river valleys spanning in the north-south direction. In the west of the research area lies a U-shaped basin (elevation: 840~2,525 m) along the Kejie Fault, where the annual mean temperature is 19.5°C and the annual precipitation is 960 mm. In the eastern part, there is the Changning Basin (elevation: 1,562~2,525 m), where the climate is moderate and humid, the annual mean temperature is 14.9°C and the annual precipitation is 1,253.1 mm.</div>
+<p>从构造上看，研究区属滇缅泰马微板块的保山地块，位于 C-M 构造带与扬子地块之间（图 1a）。C-M 构造带由残留古特提斯洋域内两个微陆块碰撞形成。尽管构造复杂，该构造带的内部结构仍可清晰辨识（Xu 等，2016）。</p>
+<div class="en-orig">From the perspective of tectonics, the research area belongs to Baoshan Block, a part of the Yunnan-Burma-Thailand-Malaysia microplate, and falls between the C-M Structural Belt and the Yangtze Block (Figure 1a). The C-M Structural Belt is formed through the collision between two microcontinents within the remnant Paleo-Tethys Ocean realm. Despite the complex tectonics, the internal structure of the structural belt can be clearly identified.</div>
+
+<h3 id="m2">2.2　柯街断裂地质概况</h3>
+<p>柯街断裂是滇西一条重要断裂，控制着自早古生代以来的沉积、变质与岩浆活动，其中晚古生代的控制作用尤为突出。在澜沧造山运动期间，该断裂出现于保山地块与 C-M 构造带的接合部位，并在二叠纪之前长期控制地层沉积。柯街断裂由一条主断裂和两条次级断裂组成。南北向主断裂自柯街镇延伸至卡斯镇，长约 1,000 m，走向北偏东 20°，向东陡倾 60°～90°。两条次级断裂自北向北西延伸，与主断裂呈锐角相交。众多温泉（S1～S7）沿这两条次级断裂出露（图 1b）。</p>
+<div class="en-orig">Kejie Fault is an important fault in western Yunnan, controlling the sedimentation, metamorphism and magmatic activities since the Early Paleozoic era. The control effect is particularly prominent in Late Paleozoic Era. During the Lancang Orogeny, the fault appeared in the junction between Baoshan Block and C-M Structural Belt, and controlled the stratigraphic sedimentation for a longtime before the Permian era. Kejie Fault consists of a primary fault and two secondary faults. The north-south primary fault spans 1,000 m in 20° east of north from Kejie Town to Kasi Town, and dips steeply towards the east by 60°~90°. The two secondary faults extend from north to northwest, and intersect the primary fault at acute angles. Numerous hot springs (S1~S7) are exposed along the two secondary faults (Figure 1b).</div>
+<p>柯街断裂内部发育宽 200～500 m 的角砾岩破碎带，西北部尚有南北向褶皱变形带。东侧变质岩产状 90°∠40°，与断裂呈锐角相交。燕山期酸性侵入岩亦发生变形，呈片理化并局部糜棱岩化。断裂多处被第四系沉积物覆盖，形成连续的沟谷与串珠状新生代沉积盆地，具有明显的新构造运动特征。</p>
+<div class="en-orig">There is a 200~500 m wide breccia fracture zone within the Kejie Fault, as well as a north-south fold deformation zone in the northwest part. The metamorphic rocks are 90°∠40° on the eastside, which intersects the fault at an acute angle. The Yanshanian acidic intrusive rocks are also deformed, becoming schistous and partly mylonitic. Many places of the fault are hidden under the Quaternary sediments, forming continuous gullies and beaded Cenozoic sedimentary basins with obvious neo-tectonic features.</div>
+
+<figure>
+<img src="figures/p03-1.jpg" alt="图1 滇西地质略图与温泉分布">
+<figcaption><b>图 1</b>　(a) 滇西地质略图；(b) 温泉分布。图例：1—新生界；2—古生界；3—元古界澜沧组；4—元古界运沟组；5—元古界大勐龙组；6—花岗岩；7—温泉；8—温泉群；9—断裂与地层界线；10—昌宁县。S1 卡斯河温泉群；S2 梁园温泉群；S3 橄榄河温泉群；S4 鸡飞温泉群；S5 大地温泉；S6 酸溪温泉；S7 地里温泉群；S8 下寨温泉；S9 清韵阁温泉；S10 小桥温泉；S11 陈家温泉。</figcaption>
+</figure>
+
+<h3 id="m3">2.3　C-M 构造带地质概况</h3>
+<p>宽 10～60 km 的 C-M 构造带自北西向南穿越研究区。该带在西北部呈狭窄楔形，西侧邻接西前街断裂与保山—镇康地块，东侧以澜沧江断裂与扬子地块为界。昌宁县南部的温泉镇沿该带出露众多温泉。</p>
+<div class="en-orig">The 10~60 km-wide C-M Structural Belt runs through the research area from the northwest to the south. The belt has been shaped like a narrow wedge in the northwest, adjacent to Xiqianjie Fault and Baoshan-Zhenkang Block in the west, and bordered by Lancangjiang Fault and Yangtze Block in the east. Many hot springs are exposed along the belt in Wenquan Town, southern Changning County.</div>
+<p>作为 C-M 洋盆的残留，该带主要由石炭系变基性岩、火山岩、蚀变辉绿岩及少量低级变质粉砂岩组成。地层包括元古界大勐龙组、新元古界澜沧组、泥盆系温泉组、泥盆系平掌组、泥盆—石炭系南段组和二叠系拉巴组；此外还有少量三叠系怀芒组（原文另作 Manghuai，即芒怀组）酸性火山岩、三叠系三岔河组磨拉石沉积，以及上新统芒棒组陆相盆地碎屑沉积。</p>
+<div class="en-orig">As a remnant of the C-M ocean basin, the belt mainly consists of Carboniferous metabasites, volcanic rocks, altered diabases and a few low-grade metamorphic siltstones. The rock stratum includes Proterozoic Damenglong Formation, Neoproterozoic Lancang Formation, Devonian Wenquan Formation, Devonian Pingzhang Formation, Devonian-Carboniferous Nanduan Formation and Permian Laba Formation. There are also a few acidic volcanic rocks of Triassic Huaimang Formation, molasses deposit of Triassic Sanchahe Formation, and clastic deposits in continental basins of Pliocene Mangbang Formation.</div>
+
+<h3 id="m4">2.4　样品分析</h3>
+<p>研究区共采集 19 件地热水样品，其中 δD 4 件、δ¹⁸O 4 件、³H 4 件、¹⁴C 2 件、δ¹³C 5 件。所有水样置于低密度聚乙烯瓶中，未作任何特殊预处理。其中 ³H、δ¹⁸O 与 ¹⁴C 样品在 MAT253 同位素比质谱仪上测定；δ¹³C 样品借助酸水解，在稳定同位素比质谱仪（SIRMS）上测定。</p>
+<div class="en-orig">A total of 19 geothermal water samples were acquired from the research area, including 4 samples collected by delta δD, 4 by delta δ18O, 4 by δ3H, 2 by δ14C and 5 by δ13C. All water samples were stored in low-density polyethylene bottles without any special pretreatment. Among them, δ3H, δ18O and δ14C samples were measured on a MAT253 isotope ratio mass spectrometer, and δ13C samples on a stable isotope ratio mass spectrometer (SIRMS), with the aid of acid hydrolysis.</div>
+<p>用于水化学离子分析的样品，将 50 mL 聚乙烯采样瓶用 ³H-H₂O 与 δ¹⁸O-H₂O 样品装满，以防止气泡形成。阳离子（Ca²⁺、Mg²⁺、Na⁺、K⁺）在加入超纯 HNO₃（1:1）使 pH 降至 2 以下后，用 AA-100 原子吸收光谱仪分析。HCO₃⁻ 用精度为 0.1 mmol/L 的碱度计滴定；水样 pH 用 WTW Multi3430 多参数仪测定，精度 0.01。阴离子（SO₄²⁻、Cl⁻、NO₃⁻）采用高效液相色谱法测定。所有水样均在中国地质科学院岩溶地质研究所完成分析。</p>
+<div class="en-orig">For hydro-chemical analysis of ions, the 50 mL polyethylene sampling bottles were filled up with δ3HH2O and δ18OH2O samples, to prevent the formation of bubbles. The cations (Ca2+, Mg2+, Na+, and K+) were analyzed on an AA-100 atomic absorption spectrometer, after super pure HNO3 (1:1) had been added to the samples until the pH value fell below 2. The HCO3- was titrated by an alkalimeter with precision of 0.1 mmol/L, the pH of the water was determined by a WTW Multi3430 multiparameter meter with precision of 0.01. The anions (SO42-, Cl-, and NO3-) were measured through high-performance liquid chromatography. All water samples were analyzed at the Institute of Karst Geology, Chinese Academy of Geological Sciences.</div>
+</section>
+
+<section class="card" id="results">
+<h2>3　结果</h2>
+<p>研究区地热资源主要赋存于褶皱山地之中的断裂带内，大多属于中低温地热。如图 1b 所示，研究区可划分为西部的柯街镇区（西部）与东部的温泉镇区（东部）。</p>
+<div class="en-orig">The geothermal resources in the research area mainly exist in the fault zone amidst fold mountains. Most of them are of medium to low temperature. As shown in Figure 1b, the research area can be divided into Kejie Town area in the west (the western part) and Wenquan Town area in the east (the eastern part).</div>
+
+<h3 id="r1">3.1　柯街断裂地热控制区</h3>
+<h4>3.1.1　柯街镇区温泉的地球化学特征与形成条件</h4>
+<p>如第 2 节所述，柯街断裂的地热资源受主断裂与次级断裂共同控制。在断裂交汇处，新生代凹陷中的碎屑沉积物为热储提供了良好的隔热盖层。研究区西部出露多处温泉，本次选取其中 7 处进行调查。如表 1 所示，各泉温度均在 40 ℃ 以上（最热泉达 90 ℃），总流量达 11.56 L/s（流量最大的泉为 3.42 L/s）。</p>
+<div class="en-orig">As mentioned in Section 2, the geothermal sources in Kejie Fault are controlled by the primary and secondary faults. At the intersections between the faults, the clastic sediments in the Cenozoic depression provide a good thermal cover for the geothermal reservoirs. Seven of them were selected for investigation. As shown in Table 1, the temperature of every spring is above 40°C (the temperature of the hottest spring: 90°C) and the total flow rate of these springs reaches 11.56 L/s (the flow rate of the fastest flowing spring: 3.42 L/s).</div>
+
+<div class="table-wrap">
+<table>
+<caption>表 1　西部温泉的流量与温度<span class="cn">Table 1. Flow rates and temperatures of the hot springs in the western part</span></caption>
+<thead><tr>
+<th rowspan="2">地区</th><th rowspan="2">泉点<br>数量</th><th rowspan="2">总流量<br>(L/s)</th>
+<th colspan="2">高温温泉</th><th colspan="2">中高温温泉</th><th colspan="2">低温温泉</th>
+</tr><tr><th>最高温度(℃)</th><th>最低温度(℃)</th><th>泉点数</th><th>流量(L/s)</th><th>泉点数</th><th>流量(L/s)</th></tr></thead>
+<tbody>
+<tr><td class="name">柯街镇</td><td>7</td><td>11.56</td><td>90</td><td>44</td><td>1</td><td>1.47</td><td>6</td><td>10.09</td><td>—</td><td>—</td></tr>
+<tr><td class="name">温泉镇</td><td>3</td><td>13.90</td><td>58</td><td>23</td><td>—</td><td>—</td><td>2</td><td>6.54</td><td>1</td><td>7.36</td></tr>
+</tbody></table>
+</div>
+
+<p>多数水样落在水化学离子 Piper 三线图的下部（图 2）。显然，水样中的主要阳离子为 Na⁺、Ca²⁺ 与 K⁺，其含量因泉而异。S5（大地）水样属 Ca-Na 型，Ca²⁺ 含量高；S3（橄榄河）属 Na-K 型，Na⁺ 与 K⁺ 含量之和超过 90%；其余泉属 Na-Ca 型。这些温泉中 Ca²⁺ 含量偏高，可归因于水—岩之间的地热相互作用。</p>
+<div class="en-orig">Most of the water samples appear at the bottom of the Piper trilinear diagram of hydro-chemical ions (Figure 2). Obviously, the main cations in the water samples are Na+, Ca2+ and K+, and their contents differ from spring to spring. The water in S5 belongs to the Ca-Na type, with a high content of Ca2+; the water in S3 belongs to the Na-K type, with greater-than-90% contents of Na+ and K+; the water in the other springs belongs to the Na-Ca type. The high content of Ca2+ in these hot springs can be attributed to the geothermal interaction between water and rock.</div>
+
+<figure>
+<img src="figures/p05-1.png" alt="图2 西部温泉水化学离子 Piper 三线图">
+<figcaption><b>图 2</b>　西部温泉水化学离子的 Piper 三线图。</figcaption>
+</figure>
+
+<p>由于所有样品在 Piper 图阴离子部分均位于左下角，HCO₃⁻ 是所有水样中的主导阴离子。尤其是 S2（梁园）与 S5（大地）的 HCO₃⁻ 占比超过 90%，而 Cl⁻ 与 SO₄²⁻ 低于 10%。当然，由于碳酸盐分解程度不同，各泉 HCO₃⁻ 的具体含量存在差异。</p>
+<div class="en-orig">Since all samples appear at the bottom left of the Piper diagram on anions, HCO3− is the dominant anion in all the water samples. In particular, the HCO3− contents in S2 and S5 are over 90%, while those of Cl− and SO42− are below 10%. Of course, the springs differ in the exact content of HCO3−, due to the varied degrees of carbonate decomposition.</div>
+
+<p>以下简要分析 7 处温泉中 S2、S3、S4、S7 的离子含量。</p>
+<div class="en-orig">Below is a brief analysis of the ion contents in four of the seven hot springs: S2, S3, S4 and S7.</div>
+
+<p><b>S2（梁园）</b>：该泉群位于柯街断裂之上，具有完整的"生热—储热—盖层"系统。热储层为断裂西侧下盘，由下泥盆统向阳寺组（D₁x）破碎石英砂岩、粉砂岩构成；盖层为上盘上新统芒棒组（N₂m）半固结砾岩与泥质粉砂岩。如表 2 所示，HCO₃⁻（973.75 mg/L）是 S2 的主导阴离子，占泉水阴离子总量的 97.7%；Cl⁻、SO₄²⁻ 等其他阴离子含量极低。Na⁺ 与 K⁺ 为主要阳离子，占泉水阳离子总量的 74.84%，Ca²⁺ 占 17.53%。同时，总溶解固体（TDS）高达 938.12 mg/L。</p>
+<div class="en-orig">S2: This group of hot springs is located on the Kejie Fault, with a complete generation-reservoir-cover system. The reservoir stratum is the footwall in the west of the fault, which consists of broken quartz sandstone, siltstone of Xiangyangsi Formation, Lower Devonian Series (D1x), while the cover stratum is the hanging wall of semi-consolidated conglomerate and argillaceous siltstone of Mangbang Formation Pliocene Series (N2m). As shown in Table 2, HCO3− (973.75 mg/L) is the dominant anion in S2, accounting for 97.7% of anions in the spring water; other anions like Cl− and SO42− have a very low presence. Na+ and K+ are the main cations, taking up 74.84% of all cations in the spring water, while the Ca2+ content stands at 17.53%. Meanwhile, the total dissolved solid (TDS) is as high as 938.12 mg/L.</div>
+
+<p><b>S3（橄榄河）</b>：该泉群位于橄榄河谷地以北，属新元古界南华系运沟组，由绢云母千枚岩等区域低级变质岩构成。在白垩纪黑云母二长花岗岩侵入作用下，岩石部分演化为热变质角岩。该组地层发育良好，发育平行北北西向断裂的次级节理。S3 总流量为 8.0 L/s（最大单泉流量 2.5 L/s），泉口温度达 82 ℃（表 2）。泉水无色透明，因泉口钙华较少，属 HCO₃-Na+K 水化学类型。</p>
+<div class="en-orig">S3: On the north of Ganlahe valley, this group of 10 hot springs belongs to the Yungou Formation, Neoproterozoic Nanhua Series. This formation mainly consists of regional low-grade metamorphic rocks like sericite-phyllite. Under the intrusion of Cretaceous biotite adamellite, the rocks have partially evolved into thermal metamorphic hornfels. The formation is well developed, with a secondary joint parallel to the north-northwest fault. The total flow rate of S3 stands at 8.0 L/s (the flow rate of the fastest-flowing spring is 2.5 L/s), and the temperature at the spring mouths reaches 82°C (Table 2). The spring water is colorless and transparent, and belongs to the hydro-chemical type of HCO3-Na+K, owing to the few travertines at the spring mouths.</div>
+
+<div class="table-wrap">
+<table>
+<caption>表 2(a)　西部温泉常见水化学特征——阳离子<span class="cn">Table 2(a). Common hydro-chemical features of the hot springs in the western part — Common Cation (mg/L)</span></caption>
+<thead><tr><th rowspan="2">样品（编号）</th><th rowspan="2">温度<br>T (℃)</th><th colspan="5">常见阳离子 (mg/L)</th></tr>
+<tr><th>K⁺ 钾</th><th>Na⁺ 钠</th><th>Ca²⁺ 钙</th><th>Mg²⁺ 镁</th><th>NH₄⁺ 铵</th></tr></thead>
+<tbody>
+<tr><td class="name">卡斯河 S1</td><td>60.0</td><td>28.1</td><td>254.0</td><td>35.8</td><td>11.7</td><td>1.10</td></tr>
+<tr><td class="name">梁园 S2</td><td>71.0</td><td>65.0</td><td>219.8</td><td>66.7</td><td>28.0</td><td>1.05</td></tr>
+<tr><td class="name">橄榄河 S3</td><td>82.0</td><td>1.5</td><td>89.1</td><td>1.5</td><td>0.2</td><td>0.03</td></tr>
+<tr><td class="name">鸡飞 S4</td><td>90.0</td><td>20.3</td><td>162.4</td><td>65.6</td><td>14.9</td><td>2.65</td></tr>
+<tr><td class="name">大地 S5</td><td>44.0</td><td>6.0</td><td>69.7</td><td>121.8</td><td>34.6</td><td>&lt;0.02</td></tr>
+<tr><td class="name">酸溪 S6</td><td>44.0</td><td>1.4</td><td>4.1</td><td>75.4</td><td>25.4</td><td>&lt;0.02</td></tr>
+<tr><td class="name">地里 S7</td><td>73.0</td><td>9.1</td><td>111.6</td><td>13.4</td><td>2.2</td><td>3.23</td></tr>
+<tr><td class="name">下寨 S8</td><td>42.5</td><td>1.0</td><td>47.8</td><td>6.4</td><td>0.1</td><td>0.29</td></tr>
+<tr><td class="name">清韵阁 S9</td><td>58.0</td><td>11.0</td><td>129.2</td><td>63.0</td><td>4.4</td><td>1.94</td></tr>
+</tbody></table>
+</div>
+
+<div class="table-wrap">
+<table>
+<caption>表 2(b)　西部温泉常见水化学特征——阴离子<span class="cn">Table 2(b). Common hydro-chemical features of the hot springs in the western part — Common anions (mg/L)</span></caption>
+<thead><tr><th rowspan="2">样品（编号）</th><th rowspan="2">温度<br>T (℃)</th><th colspan="7">常见阴离子 (mg/L)</th></tr>
+<tr><th>Cl⁻ 氯</th><th>SO₄²⁻ 硫酸根</th><th>HCO₃⁻ 碳酸氢根</th><th>CO₃²⁻ 碳酸根</th><th>F⁻ 氟</th><th>NO₃⁻ 硝酸根</th><th>NO₂⁻ 亚硝酸根</th></tr></thead>
+<tbody>
+<tr><td class="name">卡斯河 S1</td><td>60.0</td><td>6.04</td><td>11.86</td><td>843.18</td><td>0</td><td>1.88</td><td>1.31</td><td>0.006</td></tr>
+<tr><td class="name">梁园 S2</td><td>71.0</td><td>9.13</td><td>11.17</td><td>973.75</td><td>0</td><td>0.86</td><td>1.27</td><td>0.034</td></tr>
+<tr><td class="name">橄榄河 S3</td><td>82.0</td><td>5.55</td><td>16.15</td><td>91.24</td><td>25</td><td>20.73</td><td>1.09</td><td>0.010</td></tr>
+<tr><td class="name">鸡飞 S4</td><td>90.0</td><td>8.28</td><td>8.55</td><td>706.32</td><td>0</td><td>3.58</td><td>1.06</td><td>&lt;0.002</td></tr>
+<tr><td class="name">大地 S5</td><td>44.0</td><td>2.80</td><td>31.57</td><td>654.41</td><td>0</td><td>1.46</td><td>1.09</td><td>&lt;0.002</td></tr>
+<tr><td class="name">酸溪 S6</td><td>44.0</td><td>1.49</td><td>11.97</td><td>335.07</td><td>0</td><td>0.73</td><td>2.22</td><td>&lt;0.002</td></tr>
+<tr><td class="name">地里 S7</td><td>73.0</td><td>9.75</td><td>37.23</td><td>270.57</td><td>0</td><td>12.80</td><td>1.06</td><td>&lt;0.002</td></tr>
+<tr><td class="name">下寨 S8</td><td>42.5</td><td>2.30</td><td>5.89</td><td>62.92</td><td>31</td><td>3.94</td><td>1.07</td><td>&lt;0.002</td></tr>
+<tr><td class="name">清韵阁 S9</td><td>58.0</td><td>16.62</td><td>50.11</td><td>471.93</td><td>0</td><td>5.55</td><td>1.06</td><td>&lt;0.002</td></tr>
+</tbody></table>
+</div>
+
+<p><b>S4（鸡飞）</b>：该泉群由 18 处泉组成，出露于谷地中，受北西向断裂限制，具有完整的"生热—储热—盖层"系统。热储层主要为三叠系芒怀组火山岩（流纹英安岩、流纹岩），盖层为上新统芒棒组（N₂m）半固结砾岩与泥质粉砂岩。泉水温度在 42～80 ℃ 之间，最热泉口达 90 ℃（高于当地水的沸点）（表 2）。</p>
+<div class="en-orig">S4: This group of 18 springs is exposed in the valley and restricted by the northwestern fault, featuring a complete generation-reservoir-cover system. The reservoir stratum is mainly made up of volcanic rocks (dacite liparite) in the Triassic Manghuai Formation, while the cover stratum is semi-consolidated conglomerate and argillaceous siltstone of Pliocene Mangbang Formation (N2m). The temperature of spring water falls between 42 and 80°C, and that of the hottest spring mouth reaches 90°C (higher than the local boiling point of water).</div>
+
+<p><b>S7（地里）</b>：该泉群地热资源为深循环、低温型，缘于附近断裂发育且复杂。地层属新元古界南华系运沟组，包含绢云母千枚岩、云母片岩等区域低级变质岩。泉群出露于与主断裂垂直的东西向次级断裂中。S7 流量与温度分别为 3.42 L/s 与 73 ℃（表 2）。由于泉口周围钙华较厚，泉水属 HCO₃-Na 水化学类型（表 2）。TDS 为 0.47 g/L，由 F、SiO₂、As、Mn、HPO₄ 等组成。泉水中同时存在 H₂S 与 SiO₂，其中 SiO₂ 含量（124.52 mg/L）远超矿泉水标准。</p>
+<div class="en-orig">S7: The geothermal resource in this group of springs is deep circulating and low in temperature, due to the well-developed, complex fault nearby. The stratum belongs to Yungou Formation, Neoproterozoic Nanhua Series, which encompasses regional low-grade metamorphic rocks like sericite-phyllite and mic schist. The spring group is exposed in the east-west secondary fracture, which is perpendicular to the main fault. The flow rate and temperature of S7 are respectively 3.42L/s and 73°C (Table 2). The spring water belongs to the hydro-chemical type of HCO3-Na (Table 2), due to the thick travertines around the spring mouths. The TDS is 0.47 g/L, consisting of F, SiO2, As, Mn, HPO4, etc. Both H2S and SiO2 exist in the spring water, in which the SiO2 content (124.52 mg/L) far exceeds the standard for mineral water.</div>
+
+<p>根据水化学特征，利用 AquaChem 软件绘制了西部温泉的 Schoeller 图（图 3、图 4）。这些图显示，不同温泉水样中各类离子的含量变化趋势相似，说明这些泉由同一热储源补给、在相同条件下形成，属于相似的断裂控制型地热资源。</p>
+<div class="en-orig">According to the hydro-chemical features, the Schoeller plots of the hot springs in the western part were drawn on AquaChem (Figures 3 and 4). These plots show that the different ions have similar trend in content in the water samples of different hot springs. This means these springs are recharged by the same reservoir source and formed under the same conditions, forming similar fault-controlled geothermal resources.</div>
+
+<figure>
+<img src="figures/p07-1.jpg" alt="图3 西部温泉主要离子含量">
+<figcaption><b>图 3</b>　西部温泉的主要离子含量。</figcaption>
+</figure>
+<figure>
+<img src="figures/p08-1.jpg" alt="图4 西部温泉 Schoeller 图">
+<figcaption><b>图 4</b>　西部温泉的 Schoeller 图。</figcaption>
+</figure>
+
+<p>此外，在西部温泉水中检测到 F⁻ 阴离子。这些阴离子源于热储中电气石、云母与磷灰石的风化。泉水中 F⁻ 含量与地下水类型、围岩岩性特征、水—岩相互作用程度及环境温度密切相关，其中 pH 与出露温度是主要影响因素。如图 5 所示，F⁻ 含量与温泉出露温度呈正相关。</p>
+<div class="en-orig">In addition, F− anions were observed in the water of the hot springs in the western part. These anions are produced through the weathering of tourmaline, mica and apatite in geothermal reservoirs. The content of F− in the spring water has many to do with the groundwater type, lithological features of surrounding rocks, degree of water-rock interaction and environmental temperature. The pH and flow temperature are the leading influencing factors of the content. As shown in Figure 5, the F− content is positively correlated with the temperature of the exposed hot springs.</div>
+
+<figure>
+<img src="figures/p08-figure5.png" alt="图5 西部温泉温度与氟含量关系">
+<figcaption><b>图 5</b>　西部温泉温度与 F⁻ 含量的关系。</figcaption>
+</figure>
+
+<h4>3.1.2　西部温泉的潜在环境影响</h4>
+<p>本次测定了这些温泉的重金属含量。结果表明，泉水整体水质良好，可作为地热资源加以开发。泉水中微量元素含量列于表 3。可以看出，泉水中 As、Mn、Hg 含量较高（分别为 2.0～14.0 µg/L、11.0～82.0 µg/L 与 0.1 µg/L）。S5（大地）温泉的 As 含量（14.00 µg/L）远高于其他泉（2.0～7.0 µg/L），这可能是水—岩相互作用后淋滤作用的结果。</p>
+<div class="en-orig">The heavy metal contents of these hot springs were measured. The results show that the spring water enjoys an overall good quality, and can be exploited as geothermal resources. The contents of trace elements in the spring water are listed in Table 3 below. It can be seen that the spring water has high contents of As, Mn, and Hg (2.0~14.0 µg/L, 11.0~82.0 µg/L and 0.1 µg/L, respectively). The As content in S5 (14.00 µg/L) hot springs is much higher than that (2.0~7.0 ug/L) in any other spring. This may be the result of the leaching after water-rock interaction.</div>
+
+<div class="table-wrap">
+<table>
+<caption>表 3(a)　西部温泉微量元素<span class="cn">Table 3(a). Trace elements of the hot springs in the western part (mg/L)</span></caption>
+<thead><tr><th rowspan="2">样品（编号）</th><th colspan="6">微量元素 (mg/L)</th></tr>
+<tr><th>Zn 锌</th><th>Co 钴</th><th>Mn 锰</th><th>As 砷</th><th>Hg 汞</th><th>TFe 全铁</th></tr></thead>
+<tbody>
+<tr><td class="name">卡斯河 S1</td><td>&lt;0.002</td><td>&lt;0.002</td><td>0.056</td><td>&lt;0.002</td><td>&lt;0.0001</td><td>0.014</td></tr>
+<tr><td class="name">梁园 S2</td><td>&lt;0.002</td><td>&lt;0.002</td><td>0.082</td><td>0.007</td><td>&lt;0.0001</td><td>0.220</td></tr>
+<tr><td class="name">橄榄河 S3</td><td>&lt;0.002</td><td>&lt;0.002</td><td>0.0022</td><td>&lt;0.002</td><td>&lt;0.0001</td><td>0.015</td></tr>
+<tr><td class="name">鸡飞 S4</td><td>&lt;0.002</td><td>&lt;0.002</td><td>0.046</td><td>&lt;0.002</td><td>&lt;0.0001</td><td>0.007</td></tr>
+<tr><td class="name">大地 S5</td><td>&lt;0.002</td><td>&lt;0.002</td><td>0.011</td><td>0.014</td><td>&lt;0.0001</td><td>0.110</td></tr>
+<tr><td class="name">酸溪 S6</td><td>&lt;0.002</td><td>&lt;0.002</td><td>&lt;0.001</td><td>&lt;0.002</td><td>&lt;0.0001</td><td>0.005</td></tr>
+<tr><td class="name">地里 S7</td><td>&lt;0.002</td><td>&lt;0.002</td><td>0.049</td><td>&lt;0.002</td><td>&lt;0.0001</td><td>0.016</td></tr>
+<tr><td class="name">下寨 S8</td><td>&lt;0.002</td><td>&lt;0.002</td><td>&lt;0.001</td><td>&lt;0.002</td><td>&lt;0.0001</td><td>0.004</td></tr>
+<tr><td class="name">清韵阁 S9</td><td>&lt;0.002</td><td>&lt;0.002</td><td>0.026</td><td>0.004</td><td>&lt;0.0001</td><td>0.120</td></tr>
+</tbody></table>
+</div>
+
+<div class="table-wrap">
+<table>
+<caption>表 3(b)　西部温泉特殊项目<span class="cn">Table 3(b). Trace elements / Special Projects of the hot springs in the western part</span></caption>
+<thead><tr><th rowspan="2">样品（编号）</th><th colspan="6">特殊项目 (mg/L)</th></tr>
+<tr><th>SiO₂ 偏硅酸</th><th>游离 CO₂</th><th>PO₄³⁻ 磷酸根</th><th>水化学类型</th><th>水硬度</th><th>pH 酸碱度</th></tr></thead>
+<tbody>
+<tr><td class="name">卡斯河 S1</td><td>92.09</td><td>5.62</td><td>&lt;0.02</td><td>HCO₃-Na·Ca</td><td>137.72</td><td>7.61</td></tr>
+<tr><td class="name">梁园 S2</td><td>48.26</td><td>7.49</td><td>0.07</td><td>HCO₃-Na·Ca</td><td>281.80</td><td>6.99</td></tr>
+<tr><td class="name">橄榄河 S3</td><td>73.58</td><td>0.00</td><td>&lt;0.02</td><td>HCO₃-Na</td><td>4.40</td><td>8.95</td></tr>
+<tr><td class="name">鸡飞 S4</td><td>70.37</td><td>9.37</td><td>&lt;0.02</td><td>HCO₃-Na·Ca</td><td>224.95</td><td>6.67</td></tr>
+<tr><td class="name">大地 S5</td><td>30.33</td><td>9.37</td><td>0.03</td><td>HCO₃-Ca·Na</td><td>446.70</td><td>6.64</td></tr>
+<tr><td class="name">酸溪 S6</td><td>16.02</td><td>5.62</td><td>&lt;0.02</td><td>HCO₃-Ca</td><td>292.96</td><td>7.43</td></tr>
+<tr><td class="name">地里 S7</td><td>117.22</td><td>3.75</td><td>&lt;0.02</td><td>HCO₃-Na</td><td>42.49</td><td>7.70</td></tr>
+<tr><td class="name">下寨 S8</td><td>42.65</td><td>0.00</td><td>&lt;0.02</td><td>HCO₃-Na</td><td>16.11</td><td>9.17</td></tr>
+<tr><td class="name">清韵阁 S9</td><td>89.97</td><td>5.62</td><td>&lt;0.02</td><td>HCO₃·Cl-Na·Ca</td><td>175.41</td><td>7.31</td></tr>
+</tbody></table>
+</div>
+<div class="note">你提供的截图在表 3(b) 右侧还露出一列 <b>H₂S（硫化氢）</b>，PDF 正文文本中该列未被提取，截图中仅见零星定性描述（如"较轻""无"），故未敢擅自补入数值，此处按 PDF 原表转录。若你手头有完整截图，可补给我更新。</div>
+
+<h4>3.1.3　西部温泉碳、氢、氧同位素的地球化学—年代学特征</h4>
+<p>对 S2～S5 与 S7 温泉进行了 δD(V-SMOW)、δ¹⁸O(V-SMOW)、³H(TU)、溶解无机碳 δ¹³C<sub>DIC</sub>(V-PDB)‰、颗粒有机碳 δ¹³C<sub>POC</sub>(V-PDB)‰ 与溶解有机碳 δ¹³C<sub>DOC</sub>(V-PDB)‰ 同位素分析。表 4、表 5 结果显示：δD、δ¹⁸O、³H 分别为 −79.1～−84.2、−10.66～−11.76 与 &lt;2；δ¹³C<sub>DIC</sub>、δ¹³C<sub>POC</sub>、δ¹³C<sub>DOC</sub> 分别为 −1.37～−4.24、−15.88～−27.08 与 −24.62～−31.16；δD(V-SMOW)、δ¹⁸O(V-SMOW)、δ¹³C<sub>DIC</sub>(V-PDB)‰ 与 δ¹³C<sub>POC</sub>(V-PDB)‰ 的平均值分别为 −81.62、−2.32、−2.04 与 −22.84。此外，如图 6 所示，仅 S2 的 δ¹³C<sub>DIC</sub> 为正值。</p>
+<div class="en-orig">The hot springs S2~S5 and S7 were subjected to isotopic analysis on δD(V-SMOW), δ18O(V-SMOW), 3H(TU), dissolved inorganic carbon δ13CDIC(V-PDB)‰, particulate organic carbon δ13CPOC(V-PDB)‰ and dissolved organic carbon δ13CDOC(V-PDB)‰. The results in Tables 4 and 5 show that δD, δ18O and 3H fall in the ranges of −79.1~−84.2, −10.66~−11.76 and &lt;2, respectively; the δ13CDIC, δ13CPOC and δ13CDOC fall in the ranges of −1.37~−4.24, −15.88~−27.08 and −24.62~−31.16, respectively; The δD(V-SMOW), δ18O(V-SMOW), δ13CDIC(V-PDB)‰ and δ13CPOC(V-PDB)‰ average at −81.62, −2.32, −2.04 and −22.84, respectively. In addition, only S2 has a positive value of δ13CDIC, as shown in Figure 6.</div>
+
+<div class="table-wrap">
+<table>
+<caption>表 4　西部温泉 δD、δ¹⁸O 与 ³H 同位素测试结果<span class="cn">Table 4. Isotopic test results on δD(V-SMOW), δ18O(V-SMOW) and 3H(TU) of the hot springs in the western part</span></caption>
+<thead><tr><th>名称（编号）</th><th>δD (V-SMOW)‰</th><th>δ¹⁸O (V-SMOW)‰</th><th>³H (TU)</th></tr></thead>
+<tbody>
+<tr><td class="name">梁园 S2</td><td>−82.1</td><td>−11.34</td><td>＜2</td></tr>
+<tr><td class="name">橄榄河 S3</td><td>−82.5</td><td>−11.58</td><td>＜2</td></tr>
+<tr><td class="name">鸡飞 S4</td><td>−84.2</td><td>−11.26</td><td>＜2</td></tr>
+<tr><td class="name">大地 S5</td><td>−79.1</td><td>−10.66</td><td>＜2</td></tr>
+</tbody></table>
+</div>
+
+<div class="table-wrap">
+<table>
+<caption>表 5　西部温泉碳同位素测试结果<span class="cn">Table 5. Isotopic test results on δ13CDIC, δ13CPOC and δ13CDOC of the hot springs in the western part</span></caption>
+<thead><tr><th>名称（编号）</th><th>样品类型</th><th>δ¹³C<sub>DIC</sub> (V-PDB)‰</th><th>δ¹³C<sub>POC</sub> (V-PDB)‰</th><th>δ¹³C<sub>DOC</sub> (V-PDB)‰</th></tr></thead>
+<tbody>
+<tr><td class="name">梁园 S2</td><td>水样</td><td>1.37</td><td>−27.08</td><td>−24.62</td></tr>
+<tr><td class="name">橄榄河 S3</td><td>水样</td><td>−4.24</td><td>−15.88</td><td>−31.16</td></tr>
+<tr><td class="name">鸡飞 S4</td><td>水样</td><td>−1.82</td><td>−26.69</td><td>—</td></tr>
+<tr><td class="name">大地 S5</td><td>水样</td><td>−3.45</td><td>−25.28</td><td>—</td></tr>
+<tr><td class="name">地里 S7</td><td>水样</td><td>−2.04</td><td>−19.27</td><td>−29.58</td></tr>
+</tbody></table>
+</div>
+
+<p>还可以看出，这些温泉的 pH 值介于 6.64～8.95 之间（表 3）；溶解无机碳以 HCO₃⁻ 形式存在，因此 δ¹³C<sub>DIC</sub> 值与 δ¹³C<sub>HCO₃⁻</sub> 值基本相同。</p>
+<div class="en-orig">It can also be seen that the pH values of these hot springs range between 6.64 and 8.95 (Table 3); the dissolved inorganic carbon exists as HCO3−, such that the δ13CDIC value is basically the same as δ13CHCO3−.</div>
+
+<figure>
+<img src="figures/p10-1.jpg" alt="图6 西部温泉 δ13CDIC">
+<figcaption><b>图 6</b>　西部温泉的 δ¹³C<sub>DIC</sub>。</figcaption>
+</figure>
+
+<p>此外，S4（鸡飞）温泉接受了 ¹⁴C 同位素测年（半衰期 5,730 年），年龄为 16,510±1,600 年。结果表明 S4 接受了晚更新世之前的古降水补给。S4 温度可达 90 ℃，是良好地热属性与封闭补给条件的证据。</p>
+<div class="en-orig">Furthermore, the S4 hot spring received 14C isotopic dating (half-life period: 5,730 a), which puts its age at 16,510±1,600a. The result indicates that S4 received paleo-precipitation recharge before Late Pleistocene. The temperature of S4 can reach 90°C, an evidence of good geothermal property and a closed supply condition.</div>
+
+<h3 id="r2">3.2　C-M 构造带地热控制区</h3>
+<h4>3.2.1　东部温泉的地球化学特征</h4>
+<p>研究区东部温泉的分布主要受 C-M 构造带控制。该区典型温泉为 S8～S10，此处选取 S10（小桥）为例，分析研究区东部温泉的地球化学特征。S10 泉群出露于谷地西侧，地层主要为石炭系平掌组（C₁pz）绢云母片岩与大理岩。就推覆构造而言，该地层逆冲于三叠系三岔河组（T₃sc）山间砾岩及砂泥互层之上。因此，地下地热水运移至 T₃sc 层并出露于地表（图 7）。</p>
+<div class="en-orig">In the eastern part of the research area, the distribution of hot springs is mainly controlled by the C-M structural belt. The typical hot springs in this area are S8~S10. Here, S10 is selected as an example to analyze the geochemical features of hot springs in the eastern part of the research area. The S10 spring group is exposed on the west side of the valley. The stratum mainly consists of sericite and marble in Pingzhang Formation, Carboniferous system (C1pz). In terms of nappe structure, the stratum thrusts itself up the intermontane conglomerate and interbedded sandstone and mudstone of Triassic Sanchahe Formation (T3sc). Thus, the underground geothermal water encounters the T3sc layer and becomes exposed on the ground (Figure 7).</div>
+
+<figure>
+<img src="figures/p10-2.jpg" alt="图7 S10 水热循环示意图">
+<figcaption><b>图 7</b>　S10 水热循环。图例：1—片岩；2—二长花岗岩；3—石灰岩；4—板岩；5—大理岩；6—断层；7—温泉；8—地热水运移路径；9—补给水源运移路径；10—地层时代。</figcaption>
+</figure>
+
+<p>该四口泉群总流量为 11.9 L/s（流量最大的泉口为 2.3 L/s），温度介于 23～65 ℃。部分泉口周围可见淡黄色硫磺沉积与明显 H₂S 气体，泉群属 HCO₃-Na·Ca 水化学类型，TDS 为 0.57 g/L。F⁻ 与 SiO₂ 含量分别为 5 mg/L 与 88.7 mg/L。总之，S10 泉水符合饮用天然矿泉水的定义。</p>
+<div class="en-orig">For the four-mouth spring group, the total flow rate stands at 11.9 L/s (the flow rate of the fastest flowing mouth is 2.3 L/s), and the temperature falls between 23 and 65°C. With pale yellow sulfur deposits and obvious H2S gas around some mouths, the spring group belongs to the hydro-chemical type of HCO3-Na·Ca, the TDS is 0.57 g/L. The contents of F- and SiO2 are 5 mg/L and 88.7 mg/L, respectively. In summary, the spring water of S10 fits in with the definition of mineral water.</div>
+
+<h4>3.2.2　东部温泉碳、氢、氧同位素的地球化学—年代学特征</h4>
+<p>对 S8～S10 温泉进行了 δD(V-SMOW)、δ¹⁸O(V-SMOW)、³H(TU)、δ¹³C<sub>DIC</sub>(V-PDB)‰、δ¹³C<sub>POC</sub>(V-PDB)‰ 与 δ¹³C<sub>DOC</sub>(V-PDB)‰ 分析。表 6、表 7 结果显示：δD(V-SMOW)、δ¹⁸O(V-SMOW)、³H(TU) 分别为 −78.1～−85.8、−10.76～−11.81 与 &lt;2；δ¹³C<sub>DIC</sub>(V-PDB)‰、δ¹³C<sub>POC</sub>(V-PDB)‰、δ¹³C<sub>DOC</sub>(V-PDB)‰ 分别为 −0.90～−9.26、−23.54 与 −25.66～−28.90。这些结果与西部温泉相似，只是生物成因水所占比例更小，说明东部地热水的循环深度大于西部。</p>
+<div class="en-orig">The hot springs S8~S10 were subjected to isotopic analysis on δD(V-SMOW), δ18O(V-SMOW), 3H(TU), δ13CDIC(V-PDB)‰, δ13CPOC(V-PDB)‰ and δ13CDOC(V-PDB)‰. The results in Tables 6 and 7 show that δD(V-SMOW), δ18O(V-SMOW) and 3H(TU) fall in the ranges of −78.1~−85.8, −10.76~−11.81 and &lt; 2, respectively. The δ13CDIC(V-PDB)‰, δ13CPOC(V-PDB)‰ and δ13CDOC(V-PDB)‰ amount to −0.90~−9.26, −23.54 and −25.66~−28.90, respectively. These results are similar with those of the hot springs in the wester part, except for the smaller fraction of biogenic water. This means geothermal water in the eastern part circulates deeper than that in the western part.</div>
+
+<div class="table-wrap">
+<table>
+<caption>表 6　东部温泉 δD、δ¹⁸O 与 ³H 同位素测试结果<span class="cn">Table 6. Isotopic test results on δD, δ18O and 3H of the hot springs in the eastern part</span></caption>
+<thead><tr><th>名称（编号）</th><th>δD (V-SMOW)‰</th><th>δ¹⁸O (V-SMOW)‰</th><th>³H (TU)</th></tr></thead>
+<tbody>
+<tr><td class="name">下寨 S8</td><td>−85.8</td><td>−11.81</td><td>＜2</td></tr>
+<tr><td class="name">清韵阁 S9</td><td>−78.1</td><td>−10.76</td><td>＜2</td></tr>
+</tbody></table>
+</div>
+
+<div class="table-wrap">
+<table>
+<caption>表 7　东部温泉碳同位素测试结果<span class="cn">Table 7. Isotopic test results on δ13CDIC, δ13CPOC and δ13CDOC of the hot springs in the eastern part</span></caption>
+<thead><tr><th>名称（编号）</th><th>δ¹³C<sub>DIC</sub> (V-PDB)‰</th><th>δ¹³C<sub>POC</sub> (V-PDB)‰</th><th>δ¹³C<sub>DOC</sub> (V-PDB)‰</th></tr></thead>
+<tbody>
+<tr><td class="name">下寨 S8</td><td>−9.26</td><td>−23.54</td><td>−28.90</td></tr>
+<tr><td class="name">清韵阁 S9</td><td>−0.90</td><td>—</td><td>−25.66</td></tr>
+</tbody></table>
+</div>
+
+<p>此外，东部温泉接受了 ¹⁴C 同位素测年（半衰期 5,730 年），年龄为 17,220±550 年。结果表明温泉接受了晚更新世之前的古降水补给。地热水循环缓慢，在 S4 之前形成泉。</p>
+<div class="en-orig">In addition, the hot springs in the eastern part received 14C isotopic dating (half-life period: 5,730 a), which puts their ages at 17,220±550a. The result indicates that the hot springs received paleo-precipitation supply before Late Pleistocene. The geothermal water circulated slowly and formed the springs before S4.</div>
+</section>
+
+<section class="card" id="discuss">
+<h2>4　讨论</h2>
+
+<h3 id="d1">4.1　热水与冷水的混合特征</h3>
+<p>地热水在上升至地表的过程中，不可避免地与冷水发生混合。本文计算了 S3（橄榄河）、S4（鸡飞）、S7（地里）与 S10（小桥）中的冷水比例，结果见图 8；其中 Xt 曲线与 Xsi 曲线交点所对应的纵坐标值，即为冷水的理论比例。</p>
+<div class="en-orig">The geothermal water is inevitably mixed with cold water as it rises to the surface. The fractions of cold water in S3, S4, S7 and S10 were computed, and recorded in Figure 8, where the ordinate value of the intersection between curves Xt and Xsi stands for the theoretical fraction of cold water.</div>
+<p>如图 8 所示，S3、S4、S7、S10 的冷水比例分别为 66%、67%、77% 与 70%；相应温度分别为 175 ℃、176 ℃、250 ℃ 与 200 ℃。由此可见，冷水比例与温度呈正相关。类似地，计算得到 S2（梁园）的冷水比例与温度分别为 53% 与 130 ℃。</p>
+<div class="en-orig">As shown in the figure, the cold-water fractions of S3, S4, S7 and S10 are 66%, 67%, 77% and 70%, respectively. Meanwhile, the temperatures of S3, S4, S7 and S10 are 175°C, 176°C, 250°C and 200°C, respectively. Hence, the cold-water fraction is positively correlated to temperature. Similarly, the cold-water fraction and temperature of S2 were computed as 53% and 130°C, respectively.</div>
+
+<div class="map">
+<figure style="margin:0"><img src="figures/p12-1.png" alt="S3 冷水混合"><figcaption>S3 橄榄河 · 66% / 175 ℃</figcaption></figure>
+<figure style="margin:0"><img src="figures/p12-2.png" alt="S4 冷水混合"><figcaption>S4 鸡飞 · 67% / 176 ℃</figcaption></figure>
+<figure style="margin:0"><img src="figures/p12-3.png" alt="S7 冷水混合"><figcaption>S7 地里 · 77% / 250 ℃</figcaption></figure>
+<figure style="margin:0"><img src="figures/p12-4.png" alt="S10 冷水混合"><figcaption>S10 小桥 · 70% / 200 ℃</figcaption></figure>
+</div>
+<p style="text-align:center;color:var(--sub);font-size:13px">图 8　温泉中冷水所占比例（横轴—水温组分摄氏度；纵轴—%）</p>
+
+<h3 id="d2">4.2　温泉地球化学特征</h3>
+<h4>4.2.1　氧同位素漂移与水—岩相互作用</h4>
+<p>温泉的补给来源通常通过对比全球／当地大气降水线与泉水中的 H-O 同位素来确定（White 等，2005；Dotsika 等，2006；Han 等，2015）。H-O 同位素的高程效应可用于计算温泉的补给高程，为地热场成因建模奠定基础（Kose，2007；Yamanaka 等，2010）。</p>
+<div class="en-orig">The supply source of hot springs is generally determined through the comparison of global/local meteoric water line and H-O isotopes in the spring water (White et al., 2005; Dotsika et al., 2006; Han et al., 2015). The elevation effect of H–O isotopes can be used to calculate the recharge elevation of the hot springs, laying the basis for formation modelling of geothermal fields (Kose, 2007; Yamanaka et al., 2010).</div>
+<p>考虑研究区条件，可采用 δD 与 δ¹⁸O 计算补给高程。对高温地热场而言，补给源通常位于遥远地区或山区，因此这类地热场的 δD 与 δ¹⁸O 值往往低于地表水与浅层地下水（Zhou 等，2009；Dotsika 等，2010；Ba 等，2018）。</p>
+<div class="en-orig">Considering the conditions of the research area, δD and δ18O can be adopted for the computation of the supply elevation. For high-temperature geothermal fields, the recharge sources are usually in remote or mountainous areas. Thus, the δD and δ18O values of such fields are often lower than those of surface water and shallow groundwater.</div>
+<p>鉴于泉水与大气降水线之间 δ¹⁸O 值的漂移（图 9，表 1），作者采用 d-excess = δD − 8δ¹⁸O 计算 δ¹⁸O 的交换程度。研究区温泉的 d-excess 见图 10，其中 d-excess = 10‰ 线为 Craig 于 1961 年提出的全球大气降水线（Kim 等，1997；Zuo 等，2014；Ingvar，2016）。可以看出，温泉的 d 值大多落在 d = 0‰ 线与 d = 10‰ 线之间，且相较前者更靠近后者。温泉之间 δ¹⁸O 漂移的差异，可由蒸发作用差异及热水—冷水混合特征不同来解释。</p>
+<div class="en-orig">In view of the shift in δ18O value (Figure 9) between the spring water and meteoric water line (Table 1), the author used d-excess = δD − 8δ18O to calculate the exchange degree of δ18O. The d-excess of the hot springs in the research area is shown in Figure 10, where the line of d-excess = 10‰ is the global meteoric water line proposed by Craig in 1961. It can be seen that the d values of the hot springs mostly fall between the d = 0‰ line and the d = 10‰ line, and stay close to the latter line as compared to the former line. The difference between the hot springs in the δ18O shift can be explained by their difference in vaporization and the mixing features of hot water and cold water.</div>
+
+<figure>
+<img src="figures/p13-1.jpg" alt="图9 温泉 δD 与 δ18O 组成">
+<figcaption><b>图 9</b>　温泉的 δD 与 δ¹⁸O 组成。</figcaption>
+</figure>
+<figure>
+<img src="figures/p13-2.jpg" alt="图10 温泉 δD-δ18O 值">
+<figcaption><b>图 10</b>　温泉的 δD–δ¹⁸O 值。</figcaption>
+</figure>
+
+<p>上述结果表明，泉水中的 δ¹⁸O 在发生 0.5～1.0% 漂移之前，与大气降水的 δ¹⁸O 相当。因此，温泉由大气降水补给并伴随 δ¹⁸O 漂移，热储的水—岩相互作用条件相对封闭。温泉中显著的同位素交换，可归因于热储温度高、循环距离长（Fournier，1977；Edmunds，2004；Chandrajith 等，2013）。</p>
+<div class="en-orig">The above results show that the δ18O in the spring water equals that of meteoric water before shifting by 0.5~1.0%. Thus, the hot springs are recharged by meteoric water with δ18O shifting, and the water-rock interaction conditions of the geothermal reservoir is relative closed. The significant isotope exchange in the hot springs can be attributed to the high temperature of geothermal reservoir and the long circulation distance.</div>
+<p>同位素分析表明，δD 与 δ¹⁸O 值接近大气降水线，即温泉在 δD、δ¹⁸O 特征上与大气降水一致。此外，δ¹⁸O 缺乏正漂移，反映深部热储温度相对较低。因此，温泉既非火山成因，也非岩浆成因（Portugal 等，2005；Chandrajith 等，2013）。</p>
+<div class="en-orig">According to the isotopic analysis, the δD and δ18O values are close to meteoric water line. This means the hot springs agree with meteoric water in δD and δ18O features. Besides, the lack of positive shift of δ18O reflects a relatively low temperature of deep geothermal reservoir. Therefore, the hot springs are neither volcanic nor magmatic.</div>
+<p>考虑 δD 与 δ¹⁸O 的高程效应，地下水高程 H（即海拔高度）可定义为式 (1)：</p>
+<div class="eq">δ<sub>G</sub> = δ<sub>P</sub> + k (H − h) / 100　　（式 1）</div>
+<p>式中：h 为采样点高程；δ<sub>G</sub> 为地下水中的 δ¹⁸O（δD）；δ<sub>P</sub> 为采样点周围大气降水中的 δ¹⁸O（δD）；k 为大气降水中 δ¹⁸O（或 δD）的高程梯度（‰/100 m）。利用式 (1)，取 K = −2.6‰/100 m、δD = −63.5‰（Xu 等，2016），计算了研究区温泉的 H 值。</p>
+<div class="en-orig">where h is the elevation of sampling point; δG is the δ18O (δD) in the groundwater; δP is the δ18O (δD) in the meteoric water around the sampling point; k is the elevation gradient of δ18O (or δD) in the meteoric water (‰/100m). Using Equation (1), the H values of hot springs in the research area were computed with K=−2.6‰/100m and δD =−63.5‰.</div>
+<p>表 8 的计算结果表明：大气降水是温泉的主要补给源；补给高程介于 1,549～2,403 m（平均 1,921 m）；补给高程与泉口高程呈正相关；δ¹⁸O 与 δD 值呈线性相关。总之，出露的温泉是低温浅层地下水与高温深层地下水的混合物，这一结论与水化学分析结果相互印证。</p>
+<div class="en-orig">The calculated results in Table 8 show that the meteoric water is the main recharge source of the hot springs; the recharge elevation lies between 1,549 and 2,403 m (mean value: 1,921 m); the supply elevation is positively correlated with the elevation of the spring mouth; the values of δ18O and δD are linearly correlated. To sum up, the exposed hot springs are a mixture of low-temperature shallow groundwater and high-temperature deep groundwater. This conclusion echoes with the results of the hydro-chemical analysis.</div>
+
+<div class="table-wrap">
+<table>
+<caption>表 8　研究区地下水同位素补给区高程特征<span class="cn">Table 8. Elevation features of isotopic recharge area of groundwater in the research area</span></caption>
+<thead><tr><th>温泉编号</th><th>δD‰</th><th>δ¹⁸O‰</th><th>泉口高程 (m)</th><th>补给高程 H (m)</th></tr></thead>
+<tbody>
+<tr><td class="name">S2 梁园</td><td>−82.1</td><td>−11.34</td><td>943</td><td>1658.38</td></tr>
+<tr><td class="name">S3 橄榄河</td><td>−82.5</td><td>−11.58</td><td>1096</td><td>1826.76</td></tr>
+<tr><td class="name">S4 鸡飞</td><td>−84.2</td><td>−11.26</td><td>1020</td><td>1816.15</td></tr>
+<tr><td class="name">S5 大地</td><td>−79.1</td><td>−10.66</td><td>949</td><td>1549.00</td></tr>
+<tr><td class="name">S7 地里</td><td>−80.2</td><td>−11.76</td><td>1311</td><td>1953.30</td></tr>
+<tr><td class="name">S8 下寨</td><td>−85.8</td><td>−11.81</td><td>1546</td><td>2403.69</td></tr>
+<tr><td class="name">S9 清韵阁</td><td>−78.1</td><td>−10.76</td><td>1683</td><td>2244.53</td></tr>
+</tbody></table>
+</div>
+
+<h3 id="d3">4.2.2　热储温度</h3>
+<p>热储温度可通过"地球化学温度计"测定，即利用 SiO₂、Na-K、Na-K-Ca 以及硫酸盐中的 δ¹⁸O 等化学成分与同位素（Zhang 等，2008；Zhou 等，2009）。本文采用 Na-K-Mg 三角图判断阳离子地球化学温度计是否适用于这些温泉（Giggenbach，1988）。如图 11 所示，所有水样均聚集于 Mg<sup>0.5</sup> 角，反映出样品中 Mg²⁺ 含量较高及其对温度计计算的影响。因此，SiO₂ 地球化学温度计是计算本研究热储温度的最佳选择。</p>
+<div class="en-orig">The temperature of geothermal reservoir can be measured by "geochemical thermometers", i.e. chemical contents and isotopes like SiO2, Na-K, Na-K-Ca and δ18O in sulphate. Here, the Na-K-Mg triangular diagram is employed to judge if cationic geochemical thermometers are suitable for the hot springs (Giggenbach, 1988). As shown in Figure 11, all the water samples throng the corner of Mg0.5, reflecting the high Mg2+ content in the samples and its impacts on the calculation of geochemical thermometers. Thus, SiO2 geochemical thermometers are the best choice to calculate the temperature of our geothermal reservoirs.</div>
+<p>据此得出，S2（梁园）与 S5（大地）的热储温度分别为 100.1 ℃ 与 79.8 ℃。研究区年均气温 19.5 ℃，地温梯度为 20 m/℃。设定年恒温层深度为 30 m，则无蒸汽损失的 SiO₂ 地温计 T₁ 与玉髓地温计 T₂ 可分别按式 (2)、式 (3) 计算：</p>
+<div class="eq">T₁ = 1309 / (5.19 − lg C<sub>SiO₂</sub>) − 273.15　　（式 2）<br>T₂ = 1032 / (4.69 − lg C<sub>SiO₂</sub>) − 273.15　　（式 3）</div>
+<p>式中：T 为热储温度；C<sub>SiO₂</sub> 为 SiO₂ 质量浓度（mg/L）。根据表 9 的计算结果，研究区热储温度介于 80～146 ℃，平均值 111.8 ℃，说明研究区地热资源具有很大的开发潜力。</p>
+<div class="en-orig">where T is the temperature of geothermal reservoir; CSiO2 is the mass concentration of SiO2 (mg/L). According to the calculated results in Table 9, the temperatures of our geothermal reservoirs belong to the interval of 80~146°C, with the mean value of 111.8°C. Thus, there is a great potential for exploitation of geothermal resources in the research area.</div>
+
+<figure>
+<img src="figures/p15-1.jpg" alt="图11 温泉 Na-K-Mg 三角图">
+<figcaption><b>图 11</b>　温泉的 Na-K-Mg 三角图。</figcaption>
+</figure>
+
+<div class="table-wrap">
+<table>
+<caption>表 9　热储温度计算结果（℃）<span class="cn">Table 9. Calculation results of geothermal reservoir temperature (°C)</span></caption>
+<thead><tr><th>样品</th><th>SiO₂ (mg/L)</th><th>式 (2) T₁</th><th>式 (3) T₂</th><th>温度 (℃)</th></tr></thead>
+<tbody>
+<tr><td class="name">S2 梁园</td><td>48.26</td><td>100.16</td><td>70.11</td><td>71.0</td></tr>
+<tr><td class="name">S3 橄榄河</td><td>73.58</td><td>120.74</td><td>92.38</td><td>82.0</td></tr>
+<tr><td class="name">S4 鸡飞</td><td>70.37</td><td>118.45</td><td>89.89</td><td>80.0</td></tr>
+<tr><td class="name">S5 大地</td><td>30.33</td><td>79.86</td><td>48.53</td><td>44.0</td></tr>
+<tr><td class="name">S7 地里</td><td>117.22</td><td>146.26</td><td>120.59</td><td>73.0</td></tr>
+<tr><td class="name">S8 下寨</td><td>42.65</td><td>94.54</td><td>64.10</td><td>42.5</td></tr>
+<tr><td class="name">S9 清韵阁</td><td>89.97</td><td>131.37</td><td>104.06</td><td>58.0</td></tr>
+</tbody></table>
+</div>
+<div class="note">表 9 末列"温度"与泉口实测温度一致（如 S2 为 71.0 ℃），作者应是将计算地温与出露温度并列对照；正文所述 80～146 ℃ 指式 (2) 的计算值区间。</div>
+</section>
+
+<section class="card" id="concl">
+<h2>5　结论</h2>
+<p>研究区地热场受主断裂与次级断裂共同控制。在断裂交汇处，新生代凹陷中的碎屑沉积物为热储提供了良好的隔热盖层。柯街断裂控制着自早古生代以来的沉积、变质与岩浆活动，其中晚古生代的控制作用尤为突出。C-M 构造带控制着研究区东部地热资源的分布。</p>
+<div class="en-orig">The geothermal fields in the research area are controlled by the primary and secondary faults. At the intersections between the faults, the clastic sediments in the Cenozoic depression provide a good thermal cover for the geothermal reservoirs. The Kejie Fault controls the sedimentation, metamorphism and magmatic activities since the Early Paleozoic era. The control effect is particularly prominent in Late Paleozoic era. The C-M Structural Belt controls the distribution of geothermal resources in the eastern part of the research area.</div>
+<p>研究区温泉温度可达 90 ℃，所有温泉水质良好，属 HCO₃-Na 水化学类型，具有相同的补给来源与稳定的形成条件，是典型的断裂控制型地热资源。</p>
+<div class="en-orig">The temperature of the hot springs in the research area can reach 90°C. The water of all the hot springs has good quality, belongs to the hydro-chemical type of HCO3-Na, and shares the same recharge source and stable formation conditions. These hot springs provide typical fault-controlled geothermal resources.</div>
+<p>大气降水是温泉的主要补给来源；补给高程介于 1,549～2,403 m（平均 1,921 m）；补给高程与泉口高程呈正相关；S3、S4、S7 与 S1 的冷水比例为 66%～77%；热储温度介于 80～146 ℃（平均 111.8 ℃），受柯街断裂与 C-M 构造带控制。</p>
+<div class="en-orig">The meteoric water is the main supply source of the hot springs; the recharge elevation lies between 1,549 and 2,403 m (mean value: 1,921 m); the recharge elevation is positively correlated with the elevation of the spring mouth; The cold-water fractions in S3, S4, S7 and S1 fall in the range of 66%~77%; the temperatures of our geothermal reservoirs belong to the interval of 80~146°C, with the mean value of 111.8°C, which are controlled by Kejie Fault and C-M Structural Belt.</div>
+<div class="warn">原文结论段写"S3、S4、S7 与 <b>S1</b>"，而正文 4.1 节实际计算的是 S3、S4、S7 与 <b>S10</b>，且 S10 的冷水比例为 70%，落在 66%～77% 区间内。此为原文笔误，译文照录并在此标注。</div>
+<p>温泉中溶解无机碳以 HCO₃⁻ 形式存在，δ¹³C<sub>DIC</sub> 值与 δ¹³C<sub>HCO₃⁻</sub> 值相近；δD 与 δ¹⁸O 特征与大气降水一致；δ¹⁸O 缺乏正漂移，反映深部热储温度相对较低，即温泉既非火山成因也非岩浆成因；温泉中显著的同位素交换可归因于热储温度高、循环距离长。</p>
+<div class="en-orig">In the hot springs, the dissolved inorganic carbon exists as HCO3−, and the δ13CDIC value is similar to the value of δ13CHCO3−; the δD and δ18O features are the same as those of meteoric water; the lack of positive shift of δ18O reflects a relatively low temperature of deep geothermal reservoir, meaning that the hot springs are neither volcanic nor magmatic; the significant isotope exchange in the hot springs can be attributed to the high temperature of geothermal reservoir and the long circulation distance.</div>
+<p>¹⁴C 同位素测年表明，东部温泉与 S4 的年龄分别为 17,220±550 年与 16,510±1,600 年。C-M 构造带的地下水循环路径比柯街断裂更长。尽管活动性与成因略有差异，研究区东西部温泉均接受了晚更新世之前的古降水补给。</p>
+<div class="en-orig">The 14C isotopic dating shows that the hot springs in the eastern part and S4 are respectively aged 17,220±550a and 16,510±1,600a. The C-M Structural Belt has a longer groundwater circulation path than Kejie Fault. Despite the slight difference in activities and formation causes, the hot springs in both western and eastern parts of the research area were recharged by paleo-precipitation recharge before Late Pleistocene.</div>
+<p>研究区地热资源开发潜力巨大，有必要开展深部钻探、评价与科研工作，以查明资源潜力，为开发利用规划提供科学依据。</p>
+<div class="en-orig">The geothermal resources have great potential for development in the study area. It is necessary to conduct deep drilling, evaluation and scientific research to identify the potential of resources and provide scientific basis for development and utilization planning.</div>
+<p>研究区地热资源潜力评估仍处于稳定状态。有必要加强勘查、研究与监测，加快深大断裂带地热能的开发利用，促进断裂带能量释放，降低地震发生风险。</p>
+<div class="en-orig">The potential assessment of geothermal resources in the study area is still in a stable state. It is necessary to strengthen exploration, research and monitoring, accelerate the development and utilization of geothermal energy in deep fault zone, promote the release of energy in fault zone and reduce the risk of earthquake occurrence.</div>
+</section>
+
+<section class="card" id="ack">
+<h2>致谢</h2>
+<p>本研究得到国家重点研发计划（No. 2018YFC0604301）、广西自然科学基金（No. 2018GXNSFAA294046、No. 2017GXNSFAA198208）、国家重点研发计划（No. 2017YFC0406104）与中国地质调查项目（No. DD20190562）资助。</p>
+<div class="en-orig">This research was supported by the National Key Research and Development Program of China (No. 2018YFC0604301), the Guangxi Natural Science Foundation (No.2018GXNSFAA294046, NO.2017GXNSFAA198208), the National key Research and Development Program of China (No.2017YFC0406104) and the Geological survey project of China (No. DD20190562).</div>
+</section>
+
+<section class="card" id="refs">
+<h2>参考文献</h2>
+<div class="refs">
+<ol>
+<li>Ahmadi, M. H., Ramezanizadeh, M., Nazari, M. A., Lorenzini, G., Kumar, R., Jilte, R. (2018): 纳米流体在地热中的应用综述。– Mathematical Modelling of Engineering Problems 5(4): 281–285.</li>
+<li>Awaleh, M. O., Hoch, F. B., Boschetti, T., Soubaneh, Y. D., Egueh, N. M., Elmi, S. A. (2015): 吉布提共和国地热资源——第二部分：阿贝湖地热田地球化学研究。– Journal of Geochemical Exploration 159(6): 129–147.</li>
+<li>Ba, J. J., Su, C. T., Li, Y. Q. (2018): 滇西瑞滇热流与地热场特征。– International Journal of Heat and Technology 36(4): 1203–1211.</li>
+<li>Ba, J. J., Su, C. T., Li, Y. Q. (2018): 高温地热场热源机制案例研究。– Annales de Chimie Science des Matériaux 42(1): 129–147.</li>
+<li>Brown, K. L., Simmons, S. F. (2003): 新西兰高温地热系统中的贵金属。– Geothermics 32(4): 619–625.</li>
+<li>Chandrajith, R., Barth, J. A. C., Subasinghe, N. D., Merten, D., Dissanayake, C. B. (2013): 斯里兰卡地热温泉的地球化学与同位素特征：地温梯度高于预期的证据。– Journal of Hydrology 476(7): 360–369.</li>
+<li>Dotsika, E., Leontiadis, I., Poutoukis, D. (2006): 希腊希俄斯岛希俄斯地热区流体地球化学。– Journal of Volcanology and Geothermal Research 154(3-4): 237–250.</li>
+<li>Dotsika, E., Poutoukis, D., Raco, B. (2010): 希腊迈萨纳半岛与卢特拉基地热区流体地球化学。– Journal of Geochemical Exploration 104(3): 97–104.</li>
+<li>Du, J., Liu, C., Fu, B. (2005): 中国西南热海地热田温泉流体地球温度计的地球化学与化学—同位素组成变化。– Journal of Volcanology & Geothermal Research 142: 243–261.</li>
+<li>Edmunds, W. M. (2004): 巴斯温泉水：地球化学与水文学史上四百年。– 200 Years of British Hydrogeology 225(1): 193–199.</li>
+<li>Fournier, R. O. (1977): 地热系统的化学地温计与混合模型。– Geothermics 5: 41–50.</li>
+<li>Giggenbach, W. F. (1988): 地热溶质平衡：Na-K-Mg-Ca 生物指示剂的推导。– Geochimica et Cosmochimica Acta 52(12): 2749–2765.</li>
+<li>Guo, Q. H. (2012): 中国高温地热系统水文地球化学综述。– Applied Geochemistry 27(10): 1887–1898.</li>
+<li>Guo, S. Y., Li, X. J. (2013): 河北保定荣城隆起地热田热储层特征与地热资源潜力。– 地质科学 48(3): 922–931.</li>
+<li>Han, K., Gan, F. P., Chen, Y. L. (2015): 柯街断裂北段构造特征及其地质意义。– 地球物理学进展 30(1): 70–76.</li>
+<li>Ingvar, B. F. (2016): 造福人类的地热能。– Renewable and Sustainable Energy Reviews 3: 299–312.</li>
+<li>Kim, S. T., O'Neil, J. R. (1997): 合成碳酸盐中氧同位素平衡与非平衡效应。– Geochimica Et Cosmochimica Acta 61(16): 3461–3475.</li>
+<li>Kose, R. (2007): 土耳其地热发电潜力：以库塔希亚西马夫为例。– Renewable and Sustainable Energy Reviews 11(3): 497–511.</li>
+<li>Lachenbruch, A. H., Sass, J. H. (2013): 应力—热流悖论与卡洪山口的测温结果。– Geophysical Research Letters 15(9): 981–984.</li>
+<li>Mawarni, L. W., Maryanto, S., Nadhir, A. (2018): 印尼东爪哇 Kasinan-Songgoriti 地热储识别中的磁力法。– Environmental and Earth Sciences Research Journal 5(4): 87–93.</li>
+<li>Mongillo, M. A. (2010): 地热学"可持续地热利用"专刊序言。– Geothermics 39(4): 279–282.</li>
+<li>Olivier, J., Venter, J., Jonker, C. S. (2011): 南非林波波省北部温泉的热学与化学特征。– Water SA 37(4): 427–436.</li>
+<li>Portugal, E., Sandoval, F., Barragan, R. M. (2005): 墨西哥 Los Azufres 地热流体 δ¹⁸O、δD 型式与热储开采的关系。– Geothermics 34(4): 527–547.</li>
+<li>Wang, G. L., Zhang, F. W., Liu, Z. M. (2000): 世界地热能开发利用现状与前景分析。– 地球学报 2: 134–139.</li>
+<li>White, P. A., Hunt, T. M. (2005): 开采对温泉影响的简易模拟：新西兰怀拉基间歇泉谷。– Geothermics 34(2): 184–204.</li>
+<li>Xu, S. G., Ba, J. J., Chen, X. F. (2016): 由钻井液温度预测地层温度分布。– International Journal of Heat and Technology 34(2): 345–350.</li>
+<li>Yamanaka, T., Shimada, J., Hamada, Y. (2010): 华北平原北部降水中的氢氧同位素：气候学与次降水变率。– Hydrological Processes 18(12): 2211–2222.</li>
+<li>Zhang, G. P., Liu, C. Q., Liu, H. (2008): 云南热海与瑞滇地热水地球化学。– Geothermics 37(1): 73–83.</li>
+<li>Zhou, X., Fang, B., Zhou, H. Y. (2009): 中国地下热水中的氘与氧-18 同位素。– Environmental Geology 57(8): 1807–1814.</li>
+<li>Zuo, Y. H., Qiu, N. S., Hao, Q. Q. (2014): 渤海湾盆地东濮凹陷现今地热场。– 地质学报（英文版）3: 915–930.</li>
+</ol>
+</div>
+<div class="note">参考文献保留原作者、期刊、卷期页码与年份；论文题名译为中文以便快速判断主题，期刊名保持原文以便检索。中文期刊条目按原文信息译回中文刊名。</div>
+</section>
+
+<section class="card" id="tables">
+<h2>数据表索引</h2>
+<table>
+<thead><tr><th>表号</th><th>内容</th><th>所在章节</th></tr></thead>
+<tbody>
+<tr><td>表 1</td><td>西部温泉的流量与温度</td><td>3.1</td></tr>
+<tr><td>表 2(a)</td><td>西部温泉常见阳离子（K⁺、Na⁺、Ca²⁺、Mg²⁺、NH₄⁺）</td><td>3.1.1</td></tr>
+<tr><td>表 2(b)</td><td>西部温泉常见阴离子（Cl⁻、SO₄²⁻、HCO₃⁻、CO₃²⁻、F⁻、NO₃⁻、NO₂⁻）</td><td>3.1.1</td></tr>
+<tr><td>表 3(a)</td><td>西部温泉微量元素（Zn、Co、Mn、As、Hg、TFe）</td><td>3.1.2</td></tr>
+<tr><td>表 3(b)</td><td>西部温泉特殊项目（SiO₂、游离 CO₂、PO₄³⁻、水化学类型、水硬度、pH）</td><td>3.1.2</td></tr>
+<tr><td>表 4</td><td>西部温泉 δD、δ¹⁸O、³H 同位素</td><td>3.1.3</td></tr>
+<tr><td>表 5</td><td>西部温泉 δ¹³C<sub>DIC/POC/DOC</sub> 同位素</td><td>3.1.3</td></tr>
+<tr><td>表 6</td><td>东部温泉 δD、δ¹⁸O、³H 同位素</td><td>3.2.2</td></tr>
+<tr><td>表 7</td><td>东部温泉 δ¹³C<sub>DIC/POC/DOC</sub> 同位素</td><td>3.2.2</td></tr>
+<tr><td>表 8</td><td>地下水同位素补给区高程特征</td><td>4.2.1</td></tr>
+<tr><td>表 9</td><td>热储温度计算结果</td><td>4.2.2</td></tr>
+</tbody></table>
+<p style="margin-top:16px;color:var(--sub);font-size:13.5px">插图 1–11 已按原文编号嵌入正文对应位置；原文 PDF 位于本目录，图片源文件在 <code>figures/</code> 子目录。</p>
+</section>
+
+</main>
+</div>
+</div>
+<footer>译本由 WorkBuddy 整理 · 原文：Ba et al. (2019), Applied Ecology and Environmental Research 17(4):9007–9024 · 仅供学习研究使用</footer>
+</body>
+</html>
